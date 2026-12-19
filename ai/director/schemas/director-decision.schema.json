@@ -1,0 +1,700 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toonmaker.app/schemas/director-decision/1.0",
+  "title": "Director Decision",
+  "description": "What the AI director model outputs. Clip ids (c00..c99) refer to the candidate clips listed in the prompt. A deterministic compiler turns this plus the Analysis Index into an Edit Plan (docs/edit-plan.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "understanding",
+    "style",
+    "output",
+    "intents",
+    "notes"
+  ],
+  "properties": {
+    "understanding": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "description": "One line: what the user wants, as the director understood it."
+    },
+    "style": {
+      "enum": [
+        "energetic",
+        "funny",
+        "cinematic",
+        "calm",
+        "emotional",
+        "informative",
+        "hype",
+        "aesthetic",
+        "professional"
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspect",
+        "target_duration_ms",
+        "preset"
+      ],
+      "properties": {
+        "aspect": {
+          "enum": [
+            "9:16",
+            "16:9",
+            "1:1",
+            "4:5"
+          ]
+        },
+        "target_duration_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 600000
+        },
+        "preset": {
+          "enum": [
+            "shorts_1080",
+            "reels_1080",
+            "youtube_1080",
+            "whatsapp_720",
+            "custom"
+          ]
+        }
+      }
+    },
+    "intents": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "select_highlights"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "hook",
+                  "clips"
+                ],
+                "properties": {
+                  "hook": {
+                    "type": "string",
+                    "pattern": "^c[0-9]{2}$"
+                  },
+                  "clips": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^c[0-9]{2}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 40
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "trim_silence"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "min_silence_ms",
+                  "padding_ms"
+                ],
+                "properties": {
+                  "min_silence_ms": {
+                    "type": "integer",
+                    "minimum": 150,
+                    "maximum": 3000
+                  },
+                  "padding_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "reframe"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "face_track",
+                      "center",
+                      "motion_track"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "speed"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clips",
+                  "factor"
+                ],
+                "properties": {
+                  "clips": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^c[0-9]{2}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "factor": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "smart_zoom"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clips",
+                  "scale",
+                  "anchor"
+                ],
+                "properties": {
+                  "clips": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^c[0-9]{2}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "scale": {
+                    "type": "number",
+                    "minimum": 1.05,
+                    "maximum": 1.5
+                  },
+                  "anchor": {
+                    "enum": [
+                      "face",
+                      "center",
+                      "object"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "transitions"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "style",
+                  "duration_ms"
+                ],
+                "properties": {
+                  "style": {
+                    "enum": [
+                      "cut",
+                      "crossfade",
+                      "dip_to_black",
+                      "whip",
+                      "zoom",
+                      "glitch",
+                      "slide"
+                    ]
+                  },
+                  "duration_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1500
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "filter"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "look",
+                  "intensity"
+                ],
+                "properties": {
+                  "look": {
+                    "enum": [
+                      "natural",
+                      "warm",
+                      "cool",
+                      "vibrant",
+                      "cinematic",
+                      "vintage",
+                      "black_white",
+                      "moody",
+                      "bright_clean",
+                      "pastel"
+                    ]
+                  },
+                  "intensity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "auto_captions"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "style",
+                  "position",
+                  "language",
+                  "max_words",
+                  "highlight_keywords"
+                ],
+                "properties": {
+                  "style": {
+                    "enum": [
+                      "bold_pop",
+                      "clean_minimal",
+                      "karaoke",
+                      "subtitle",
+                      "typewriter"
+                    ]
+                  },
+                  "position": {
+                    "enum": [
+                      "bottom",
+                      "lower_third",
+                      "center",
+                      "top"
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2}$"
+                  },
+                  "max_words": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "highlight_keywords": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "add_emoji"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "clip",
+                        "emoji"
+                      ],
+                      "properties": {
+                        "clip": {
+                          "type": "string",
+                          "pattern": "^c[0-9]{2}$"
+                        },
+                        "emoji": {
+                          "enum": [
+                            "😂",
+                            "🤣",
+                            "😍",
+                            "🔥",
+                            "😱",
+                            "🤯",
+                            "👏",
+                            "💯",
+                            "❤️",
+                            "😎",
+                            "🙌",
+                            "👀",
+                            "😭",
+                            "✨",
+                            "🎉",
+                            "💪",
+                            "🤔",
+                            "😅",
+                            "🥹",
+                            "⚡"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "add_sound_effect"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "clip",
+                        "sfx"
+                      ],
+                      "properties": {
+                        "clip": {
+                          "type": "string",
+                          "pattern": "^c[0-9]{2}$"
+                        },
+                        "sfx": {
+                          "enum": [
+                            "whoosh",
+                            "pop",
+                            "ding",
+                            "boom",
+                            "laugh_track",
+                            "record_scratch",
+                            "swoosh_up",
+                            "camera_shutter",
+                            "applause",
+                            "bass_drop",
+                            "bell",
+                            "typing"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "background_music"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mood",
+                  "volume_db",
+                  "duck_under_speech"
+                ],
+                "properties": {
+                  "mood": {
+                    "enum": [
+                      "upbeat",
+                      "chill",
+                      "epic",
+                      "emotional",
+                      "funny",
+                      "lofi",
+                      "romantic",
+                      "suspense",
+                      "corporate",
+                      "devotional",
+                      "hype"
+                    ]
+                  },
+                  "volume_db": {
+                    "type": "integer",
+                    "minimum": -30,
+                    "maximum": -6
+                  },
+                  "duck_under_speech": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "params"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^op_[0-9]{1,2}$"
+              },
+              "type": {
+                "const": "voice_enhance"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "denoise",
+                  "loudness_lufs"
+                ],
+                "properties": {
+                  "denoise": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "loudness_lufs": {
+                    "type": "integer",
+                    "minimum": -24,
+                    "maximum": -9
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 320,
+      "description": "Director's notes to the user: the key creative decisions and why."
+    }
+  },
+  "x-enums": {
+    "emoji": [
+      "😂",
+      "🤣",
+      "😍",
+      "🔥",
+      "😱",
+      "🤯",
+      "👏",
+      "💯",
+      "❤️",
+      "😎",
+      "🙌",
+      "👀",
+      "😭",
+      "✨",
+      "🎉",
+      "💪",
+      "🤔",
+      "😅",
+      "🥹",
+      "⚡"
+    ],
+    "sfx": [
+      "whoosh",
+      "pop",
+      "ding",
+      "boom",
+      "laugh_track",
+      "record_scratch",
+      "swoosh_up",
+      "camera_shutter",
+      "applause",
+      "bass_drop",
+      "bell",
+      "typing"
+    ]
+  }
+}

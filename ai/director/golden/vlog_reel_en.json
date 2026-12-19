@@ -1,0 +1,1977 @@
+{
+ "name": "vlog_reel_en",
+ "user_prompt": "make a 30 sec funny reel, add captions",
+ "analysis": {
+  "media_id": "vid_vlog_reel_en",
+  "duration_ms": 214642,
+  "width": 2160,
+  "height": 3840,
+  "fps": 24,
+  "language": "en",
+  "speech_ratio": 0.42,
+  "has_music": false,
+  "noise_level": 0.39,
+  "scenes": [
+   {
+    "start_ms": 0,
+    "end_ms": 21117,
+    "motion": 0.42,
+    "faces": 1,
+    "label": "car"
+   },
+   {
+    "start_ms": 21117,
+    "end_ms": 34398,
+    "motion": 0.14,
+    "faces": 1,
+    "label": "car"
+   },
+   {
+    "start_ms": 34398,
+    "end_ms": 63552,
+    "motion": 0.36,
+    "faces": 1,
+    "label": "indoor"
+   },
+   {
+    "start_ms": 63552,
+    "end_ms": 89512,
+    "motion": 0.13,
+    "faces": 1,
+    "label": "street"
+   },
+   {
+    "start_ms": 89512,
+    "end_ms": 116621,
+    "motion": 0.34,
+    "faces": 2,
+    "label": "cafe"
+   },
+   {
+    "start_ms": 116621,
+    "end_ms": 133193,
+    "motion": 0.44,
+    "faces": 1,
+    "label": "cafe"
+   },
+   {
+    "start_ms": 133193,
+    "end_ms": 151187,
+    "motion": 0.36,
+    "faces": 2,
+    "label": "cafe"
+   },
+   {
+    "start_ms": 151187,
+    "end_ms": 166949,
+    "motion": 0.32,
+    "faces": 1,
+    "label": "cafe"
+   },
+   {
+    "start_ms": 166949,
+    "end_ms": 180515,
+    "motion": 0.19,
+    "faces": 2,
+    "label": "indoor"
+   },
+   {
+    "start_ms": 180515,
+    "end_ms": 188200,
+    "motion": 0.41,
+    "faces": 2,
+    "label": "indoor"
+   },
+   {
+    "start_ms": 188200,
+    "end_ms": 214642,
+    "motion": 0.25,
+    "faces": 1,
+    "label": "indoor"
+   }
+  ],
+  "transcript": [
+   {
+    "start_ms": 1074,
+    "end_ms": 4107,
+    "text": "okay we just landed and I'm so tired"
+   },
+   {
+    "start_ms": 5763,
+    "end_ms": 8124,
+    "text": "wait, is that really ten thousand rupees?"
+   },
+   {
+    "start_ms": 8550,
+    "end_ms": 10694,
+    "text": "let me show you what I got"
+   },
+   {
+    "start_ms": 11882,
+    "end_ms": 14122,
+    "text": "my mom called in the middle of it"
+   },
+   {
+    "start_ms": 14564,
+    "end_ms": 16367,
+    "text": "the line was crazy long"
+   },
+   {
+    "start_ms": 20496,
+    "end_ms": 23079,
+    "text": "you will not believe what just happened!"
+   },
+   {
+    "start_ms": 28360,
+    "end_ms": 30624,
+    "text": "let me show you what I got"
+   },
+   {
+    "start_ms": 39395,
+    "end_ms": 41090,
+    "text": "the weather today is perfect"
+   },
+   {
+    "start_ms": 45708,
+    "end_ms": 50629,
+    "text": "the weather today is perfect let me show you what I got"
+   },
+   {
+    "start_ms": 59038,
+    "end_ms": 61065,
+    "text": "this is the view from my room"
+   },
+   {
+    "start_ms": 61701,
+    "end_ms": 67367,
+    "text": "let me show you what I got let me show you what I got"
+   },
+   {
+    "start_ms": 81140,
+    "end_ms": 85206,
+    "text": "so we decided to try this new place downtown look at this little cafe"
+   },
+   {
+    "start_ms": 85376,
+    "end_ms": 89974,
+    "text": "I've been planning this for months I've been planning this for months"
+   },
+   {
+    "start_ms": 90162,
+    "end_ms": 92222,
+    "text": "the line was crazy long"
+   },
+   {
+    "start_ms": 93455,
+    "end_ms": 99367,
+    "text": "we're heading to the market now honestly I did not expect it to be this busy"
+   },
+   {
+    "start_ms": 107182,
+    "end_ms": 111054,
+    "text": "this is my third coffee today okay so here's the thing"
+   },
+   {
+    "start_ms": 112305,
+    "end_ms": 113884,
+    "text": "look at this little cafe"
+   },
+   {
+    "start_ms": 114037,
+    "end_ms": 116430,
+    "text": "we've been walking for like two hours"
+   },
+   {
+    "start_ms": 116847,
+    "end_ms": 118863,
+    "text": "okay so here's the thing"
+   },
+   {
+    "start_ms": 119128,
+    "end_ms": 125323,
+    "text": "the line was crazy long honestly I did not expect it to be this busy"
+   },
+   {
+    "start_ms": 133630,
+    "end_ms": 137608,
+    "text": "look at this little cafe the line was crazy long"
+   },
+   {
+    "start_ms": 145888,
+    "end_ms": 148918,
+    "text": "so we decided to try this new place downtown"
+   },
+   {
+    "start_ms": 158004,
+    "end_ms": 160755,
+    "text": "I walked into the glass door again"
+   },
+   {
+    "start_ms": 168272,
+    "end_ms": 170899,
+    "text": "this is the best thing I've ever eaten!"
+   },
+   {
+    "start_ms": 171258,
+    "end_ms": 175604,
+    "text": "this is the view from my room I've been planning this for months"
+   },
+   {
+    "start_ms": 175889,
+    "end_ms": 178362,
+    "text": "this is my third coffee today"
+   },
+   {
+    "start_ms": 189946,
+    "end_ms": 193497,
+    "text": "honestly I did not expect it to be this busy"
+   },
+   {
+    "start_ms": 193884,
+    "end_ms": 195578,
+    "text": "comment below what you think"
+   },
+   {
+    "start_ms": 195810,
+    "end_ms": 198259,
+    "text": "see you in the next one"
+   }
+  ],
+  "audio_events": [],
+  "silences": [
+   {
+    "start_ms": 4107,
+    "end_ms": 5763
+   },
+   {
+    "start_ms": 8124,
+    "end_ms": 8550
+   },
+   {
+    "start_ms": 10694,
+    "end_ms": 11882
+   },
+   {
+    "start_ms": 14122,
+    "end_ms": 14564
+   },
+   {
+    "start_ms": 16529,
+    "end_ms": 20496
+   },
+   {
+    "start_ms": 23233,
+    "end_ms": 28360
+   },
+   {
+    "start_ms": 30842,
+    "end_ms": 39395
+   },
+   {
+    "start_ms": 41271,
+    "end_ms": 45708
+   },
+   {
+    "start_ms": 50629,
+    "end_ms": 52931
+   },
+   {
+    "start_ms": 52931,
+    "end_ms": 59038
+   },
+   {
+    "start_ms": 61065,
+    "end_ms": 61701
+   },
+   {
+    "start_ms": 67367,
+    "end_ms": 70156
+   },
+   {
+    "start_ms": 70156,
+    "end_ms": 76080
+   },
+   {
+    "start_ms": 76080,
+    "end_ms": 81140
+   },
+   {
+    "start_ms": 92222,
+    "end_ms": 93455
+   },
+   {
+    "start_ms": 99367,
+    "end_ms": 100476
+   },
+   {
+    "start_ms": 100476,
+    "end_ms": 107182
+   },
+   {
+    "start_ms": 111054,
+    "end_ms": 112305
+   },
+   {
+    "start_ms": 116430,
+    "end_ms": 116847
+   },
+   {
+    "start_ms": 125323,
+    "end_ms": 125899
+   },
+   {
+    "start_ms": 125899,
+    "end_ms": 133630
+   },
+   {
+    "start_ms": 137608,
+    "end_ms": 138298
+   },
+   {
+    "start_ms": 138298,
+    "end_ms": 140109
+   },
+   {
+    "start_ms": 140109,
+    "end_ms": 145888
+   },
+   {
+    "start_ms": 149124,
+    "end_ms": 158004
+   },
+   {
+    "start_ms": 161110,
+    "end_ms": 168272
+   },
+   {
+    "start_ms": 178362,
+    "end_ms": 180033
+   },
+   {
+    "start_ms": 180033,
+    "end_ms": 187520
+   },
+   {
+    "start_ms": 187520,
+    "end_ms": 189946
+   },
+   {
+    "start_ms": 198259,
+    "end_ms": 201530
+   },
+   {
+    "start_ms": 201530,
+    "end_ms": 208200
+   },
+   {
+    "start_ms": 208200,
+    "end_ms": 213394
+   }
+  ],
+  "highlights": [
+   {
+    "start_ms": 0,
+    "end_ms": 2000,
+    "score": 0.5
+   },
+   {
+    "start_ms": 2000,
+    "end_ms": 4000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 6000,
+    "score": 0.83
+   },
+   {
+    "start_ms": 6000,
+    "end_ms": 8000,
+    "score": 0.79
+   },
+   {
+    "start_ms": 8000,
+    "end_ms": 10000,
+    "score": 0.91
+   },
+   {
+    "start_ms": 10000,
+    "end_ms": 12000,
+    "score": 0.72
+   },
+   {
+    "start_ms": 12000,
+    "end_ms": 14000,
+    "score": 0.61
+   },
+   {
+    "start_ms": 14000,
+    "end_ms": 16000,
+    "score": 0.74
+   },
+   {
+    "start_ms": 16000,
+    "end_ms": 18000,
+    "score": 0.63
+   },
+   {
+    "start_ms": 18000,
+    "end_ms": 20000,
+    "score": 0.31
+   },
+   {
+    "start_ms": 20000,
+    "end_ms": 22000,
+    "score": 0.79
+   },
+   {
+    "start_ms": 22000,
+    "end_ms": 24000,
+    "score": 0.8
+   },
+   {
+    "start_ms": 24000,
+    "end_ms": 26000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 26000,
+    "end_ms": 28000,
+    "score": 0.19
+   },
+   {
+    "start_ms": 28000,
+    "end_ms": 30000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 30000,
+    "end_ms": 32000,
+    "score": 0.48
+   },
+   {
+    "start_ms": 32000,
+    "end_ms": 34000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 34000,
+    "end_ms": 36000,
+    "score": 0.1
+   },
+   {
+    "start_ms": 36000,
+    "end_ms": 38000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 38000,
+    "end_ms": 40000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 40000,
+    "end_ms": 42000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 42000,
+    "end_ms": 44000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 44000,
+    "end_ms": 46000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 46000,
+    "end_ms": 48000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 48000,
+    "end_ms": 50000,
+    "score": 0.4
+   },
+   {
+    "start_ms": 50000,
+    "end_ms": 52000,
+    "score": 0.57
+   },
+   {
+    "start_ms": 52000,
+    "end_ms": 54000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 54000,
+    "end_ms": 56000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 56000,
+    "end_ms": 58000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 58000,
+    "end_ms": 60000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 60000,
+    "end_ms": 62000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 62000,
+    "end_ms": 64000,
+    "score": 0.48
+   },
+   {
+    "start_ms": 64000,
+    "end_ms": 66000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 66000,
+    "end_ms": 68000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 68000,
+    "end_ms": 70000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 70000,
+    "end_ms": 72000,
+    "score": 0.44
+   },
+   {
+    "start_ms": 72000,
+    "end_ms": 74000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 74000,
+    "end_ms": 76000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 76000,
+    "end_ms": 78000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 78000,
+    "end_ms": 80000,
+    "score": 0.2
+   },
+   {
+    "start_ms": 80000,
+    "end_ms": 82000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 82000,
+    "end_ms": 84000,
+    "score": 0.42
+   },
+   {
+    "start_ms": 84000,
+    "end_ms": 86000,
+    "score": 0.45
+   },
+   {
+    "start_ms": 86000,
+    "end_ms": 88000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 88000,
+    "end_ms": 90000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 90000,
+    "end_ms": 92000,
+    "score": 0.36
+   },
+   {
+    "start_ms": 92000,
+    "end_ms": 94000,
+    "score": 0.49
+   },
+   {
+    "start_ms": 94000,
+    "end_ms": 96000,
+    "score": 0.51
+   },
+   {
+    "start_ms": 96000,
+    "end_ms": 98000,
+    "score": 0.49
+   },
+   {
+    "start_ms": 98000,
+    "end_ms": 100000,
+    "score": 0.48
+   },
+   {
+    "start_ms": 100000,
+    "end_ms": 102000,
+    "score": 0.48
+   },
+   {
+    "start_ms": 102000,
+    "end_ms": 104000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 104000,
+    "end_ms": 106000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 106000,
+    "end_ms": 108000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 108000,
+    "end_ms": 110000,
+    "score": 0.4
+   },
+   {
+    "start_ms": 110000,
+    "end_ms": 112000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 112000,
+    "end_ms": 114000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 114000,
+    "end_ms": 116000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 116000,
+    "end_ms": 118000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 118000,
+    "end_ms": 120000,
+    "score": 0.45
+   },
+   {
+    "start_ms": 120000,
+    "end_ms": 122000,
+    "score": 0.52
+   },
+   {
+    "start_ms": 122000,
+    "end_ms": 124000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 124000,
+    "end_ms": 126000,
+    "score": 0.36
+   },
+   {
+    "start_ms": 126000,
+    "end_ms": 128000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 128000,
+    "end_ms": 130000,
+    "score": 0.15
+   },
+   {
+    "start_ms": 130000,
+    "end_ms": 132000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 132000,
+    "end_ms": 134000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 134000,
+    "end_ms": 136000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 136000,
+    "end_ms": 138000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 138000,
+    "end_ms": 140000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 140000,
+    "end_ms": 142000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 142000,
+    "end_ms": 144000,
+    "score": 0.16
+   },
+   {
+    "start_ms": 144000,
+    "end_ms": 146000,
+    "score": 0.56
+   },
+   {
+    "start_ms": 146000,
+    "end_ms": 148000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 148000,
+    "end_ms": 150000,
+    "score": 0.66
+   },
+   {
+    "start_ms": 150000,
+    "end_ms": 152000,
+    "score": 0.25
+   },
+   {
+    "start_ms": 152000,
+    "end_ms": 154000,
+    "score": 0.19
+   },
+   {
+    "start_ms": 154000,
+    "end_ms": 156000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 156000,
+    "end_ms": 158000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 158000,
+    "end_ms": 160000,
+    "score": 0.74
+   },
+   {
+    "start_ms": 160000,
+    "end_ms": 162000,
+    "score": 0.71
+   },
+   {
+    "start_ms": 162000,
+    "end_ms": 164000,
+    "score": 0.48
+   },
+   {
+    "start_ms": 164000,
+    "end_ms": 166000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 166000,
+    "end_ms": 168000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 168000,
+    "end_ms": 170000,
+    "score": 0.72
+   },
+   {
+    "start_ms": 170000,
+    "end_ms": 172000,
+    "score": 0.79
+   },
+   {
+    "start_ms": 172000,
+    "end_ms": 174000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 174000,
+    "end_ms": 176000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 176000,
+    "end_ms": 178000,
+    "score": 0.46
+   },
+   {
+    "start_ms": 178000,
+    "end_ms": 180000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 180000,
+    "end_ms": 182000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 182000,
+    "end_ms": 184000,
+    "score": 0.2
+   },
+   {
+    "start_ms": 184000,
+    "end_ms": 186000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 186000,
+    "end_ms": 188000,
+    "score": 0.45
+   },
+   {
+    "start_ms": 188000,
+    "end_ms": 190000,
+    "score": 0.44
+   },
+   {
+    "start_ms": 190000,
+    "end_ms": 192000,
+    "score": 0.5
+   },
+   {
+    "start_ms": 192000,
+    "end_ms": 194000,
+    "score": 0.43
+   },
+   {
+    "start_ms": 194000,
+    "end_ms": 196000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 196000,
+    "end_ms": 198000,
+    "score": 0.4
+   },
+   {
+    "start_ms": 198000,
+    "end_ms": 200000,
+    "score": 0.44
+   },
+   {
+    "start_ms": 200000,
+    "end_ms": 202000,
+    "score": 0.45
+   },
+   {
+    "start_ms": 202000,
+    "end_ms": 204000,
+    "score": 0.25
+   },
+   {
+    "start_ms": 204000,
+    "end_ms": 206000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 206000,
+    "end_ms": 208000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 208000,
+    "end_ms": 210000,
+    "score": 0.4
+   },
+   {
+    "start_ms": 210000,
+    "end_ms": 212000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 212000,
+    "end_ms": 214000,
+    "score": 0.42
+   },
+   {
+    "start_ms": 214000,
+    "end_ms": 214642,
+    "score": 0.48
+   }
+  ]
+ },
+ "current_plan": null,
+ "clips": [
+  {
+   "id": "c00",
+   "start_ms": 0,
+   "end_ms": 4107,
+   "kind": "talk",
+   "score": 0.49,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "okay we just landed and I'm so tired",
+   "speakers": []
+  },
+  {
+   "id": "c01",
+   "start_ms": 4107,
+   "end_ms": 5763,
+   "kind": "broll",
+   "score": 0.83,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c02",
+   "start_ms": 5763,
+   "end_ms": 14564,
+   "kind": "talk",
+   "score": 0.76,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "wait, is that really ten thousand rupees? let me show you what I got my mom called in the middle of it",
+   "speakers": []
+  },
+  {
+   "id": "c03",
+   "start_ms": 14564,
+   "end_ms": 16367,
+   "kind": "talk",
+   "score": 0.72,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "the line was crazy long",
+   "speakers": []
+  },
+  {
+   "id": "c04",
+   "start_ms": 16367,
+   "end_ms": 18431,
+   "kind": "broll",
+   "score": 0.56,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c05",
+   "start_ms": 18431,
+   "end_ms": 20496,
+   "kind": "broll",
+   "score": 0.43,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c06",
+   "start_ms": 20496,
+   "end_ms": 23079,
+   "kind": "talk",
+   "score": 0.79,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "you will not believe what just happened!",
+   "speakers": []
+  },
+  {
+   "id": "c07",
+   "start_ms": 23079,
+   "end_ms": 39395,
+   "kind": "talk",
+   "score": 0.31,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "let me show you what I got",
+   "speakers": []
+  },
+  {
+   "id": "c08",
+   "start_ms": 39395,
+   "end_ms": 50629,
+   "kind": "talk",
+   "score": 0.36,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "the weather today is perfect the weather today is perfect let me show you what I got",
+   "speakers": []
+  },
+  {
+   "id": "c09",
+   "start_ms": 50629,
+   "end_ms": 59038,
+   "kind": "broll",
+   "score": 0.36,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c10",
+   "start_ms": 59038,
+   "end_ms": 67367,
+   "kind": "talk",
+   "score": 0.4,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "this is the view from my room let me show you what I got let me show you what I got",
+   "speakers": []
+  },
+  {
+   "id": "c11",
+   "start_ms": 67367,
+   "end_ms": 81140,
+   "kind": "quiet",
+   "score": 0.3,
+   "motion": 0.1,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c12",
+   "start_ms": 81140,
+   "end_ms": 90162,
+   "kind": "talk",
+   "score": 0.4,
+   "motion": 0.1,
+   "faces": 2,
+   "events": [],
+   "text": "so we decided to try this new place downtown look at this little cafe I've been planning this for months I've been planning this for months",
+   "speakers": []
+  },
+  {
+   "id": "c13",
+   "start_ms": 90162,
+   "end_ms": 93455,
+   "kind": "talk",
+   "score": 0.42,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "the line was crazy long",
+   "speakers": []
+  },
+  {
+   "id": "c14",
+   "start_ms": 93455,
+   "end_ms": 99367,
+   "kind": "talk",
+   "score": 0.49,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "we're heading to the market now honestly I did not expect it to be this busy",
+   "speakers": []
+  },
+  {
+   "id": "c15",
+   "start_ms": 99367,
+   "end_ms": 112305,
+   "kind": "talk",
+   "score": 0.35,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "this is my third coffee today okay so here's the thing",
+   "speakers": []
+  },
+  {
+   "id": "c16",
+   "start_ms": 112305,
+   "end_ms": 119128,
+   "kind": "talk",
+   "score": 0.42,
+   "motion": 0.4,
+   "faces": 2,
+   "events": [],
+   "text": "look at this little cafe we've been walking for like two hours okay so here's the thing",
+   "speakers": []
+  },
+  {
+   "id": "c17",
+   "start_ms": 119128,
+   "end_ms": 125323,
+   "kind": "talk",
+   "score": 0.43,
+   "motion": 0.4,
+   "faces": 1,
+   "events": [],
+   "text": "the line was crazy long honestly I did not expect it to be this busy",
+   "speakers": []
+  },
+  {
+   "id": "c18",
+   "start_ms": 125323,
+   "end_ms": 137608,
+   "kind": "talk",
+   "score": 0.3,
+   "motion": 0.4,
+   "faces": 2,
+   "events": [],
+   "text": "look at this little cafe the line was crazy long",
+   "speakers": []
+  },
+  {
+   "id": "c19",
+   "start_ms": 137608,
+   "end_ms": 145888,
+   "kind": "broll",
+   "score": 0.39,
+   "motion": 0.4,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c20",
+   "start_ms": 145888,
+   "end_ms": 148918,
+   "kind": "talk",
+   "score": 0.53,
+   "motion": 0.4,
+   "faces": 2,
+   "events": [],
+   "text": "so we decided to try this new place downtown",
+   "speakers": []
+  },
+  {
+   "id": "c21",
+   "start_ms": 148918,
+   "end_ms": 158004,
+   "kind": "broll",
+   "score": 0.3,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c22",
+   "start_ms": 158004,
+   "end_ms": 160755,
+   "kind": "talk",
+   "score": 0.73,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "I walked into the glass door again",
+   "speakers": []
+  },
+  {
+   "id": "c23",
+   "start_ms": 160755,
+   "end_ms": 168272,
+   "kind": "broll",
+   "score": 0.38,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c24",
+   "start_ms": 168272,
+   "end_ms": 175889,
+   "kind": "talk",
+   "score": 0.56,
+   "motion": 0.2,
+   "faces": 2,
+   "events": [],
+   "text": "this is the best thing I've ever eaten! this is the view from my room I've been planning this for months",
+   "speakers": []
+  },
+  {
+   "id": "c25",
+   "start_ms": 175889,
+   "end_ms": 178362,
+   "kind": "talk",
+   "score": 0.45,
+   "motion": 0.2,
+   "faces": 2,
+   "events": [],
+   "text": "this is my third coffee today",
+   "speakers": []
+  },
+  {
+   "id": "c26",
+   "start_ms": 178362,
+   "end_ms": 189946,
+   "kind": "broll",
+   "score": 0.33,
+   "motion": 0.3,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c27",
+   "start_ms": 189946,
+   "end_ms": 198259,
+   "kind": "talk",
+   "score": 0.41,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "honestly I did not expect it to be this busy comment below what you think see you in the next one",
+   "speakers": []
+  },
+  {
+   "id": "c28",
+   "start_ms": 198259,
+   "end_ms": 201535,
+   "kind": "quiet",
+   "score": 0.44,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c29",
+   "start_ms": 201535,
+   "end_ms": 214642,
+   "kind": "quiet",
+   "score": 0.35,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  }
+ ],
+ "prompt_text": "<|im_start|>system\nYou are Director, the AI film editor in a mobile video app. Make every creative decision yourself like a professional director and answer with one Director Decision JSON object only.<|im_end|>\n<|im_start|>user\nREQUEST: make a 30 sec funny reel, add captions\nVIDEO: 3:35 (214.6s) 2160x3840 portrait | speech 42% lang en | music no | noise medium | faces up to 2 | scenes indoor,cafe,street,car\nUSABLE: 184.5s in 30 clips\nCLIPS (id start len kind score faces motion [events] \"speech\"):\nc00 0.0 4.1s talk .49 f1 m.4 \"okay we just landed and I'm so tired\"\nc01 4.1 1.7s broll .83 f1 m.4\nc02 5.8 8.8s talk .76 f1 m.4 \"wait, is that really ten thousand rupees? let me show ...\"\nc03 14.6 1.8s talk .72 f1 m.4 \"the line was crazy long\"\nc04 16.4 2.1s broll .56 f1 m.4\nc05 18.4 2.1s broll .43 f1 m.4\nc06 20.5 2.6s talk .79 f1 \"you will not believe what just happened!\"\nc07 23.1 16.3s talk .31 f1 \"let me show you what I got\"\nc08 39.4 11.2s talk .36 f1 m.4 \"the weather today is perfect the weather today is perfect ...\"\nc09 50.6 8.4s broll .36 f1 m.4\nc10 59.0 8.3s talk .40 f1 m.3 \"this is the view from my room let me show ...\"\nc11 67.4 13.8s quiet .30 f1\nc12 81.1 9.0s talk .40 f2 \"so we decided to try this new place downtown look ...\"\nc13 90.2 3.3s talk .42 f2 m.3 \"the line was crazy long\"\nc14 93.5 5.9s talk .49 f2 m.3 \"we're heading to the market now honestly I did not ...\"\nc15 99.4 12.9s talk .35 f2 m.3 \"this is my third coffee today okay so here's the ...\"\nc16 112.3 6.8s talk .42 f2 m.4 \"look at this little cafe we've been walking for like ...\"\nc17 119.1 6.2s talk .43 f1 m.4 \"the line was crazy long honestly I did not expect ...\"\nc18 125.3 12.3s talk .30 f2 m.4 \"look at this little cafe the line was crazy long\"\nc19 137.6 8.3s broll .39 f2 m.4\nc20 145.9 3.0s talk .53 f2 m.4 \"so we decided to try this new place downtown\"\nc21 148.9 9.1s broll .30 f2 m.3\nc22 158.0 2.8s talk .73 f1 m.3 \"I walked into the glass door again\"\nc23 160.8 7.5s broll .38 f2 m.3\nc24 168.3 7.6s talk .56 f2 \"this is the best thing I've ever eaten! this is ...\"\nc25 175.9 2.5s talk .45 f2 \"this is my third coffee today\"\nc26 178.4 11.6s broll .33 f2 m.3\nc27 189.9 8.3s talk .41 f1 \"honestly I did not expect it to be this busy ...\"\nc28 198.3 3.3s quiet .44 f1\nc29 201.5 13.1s quiet .35 f1<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "limits": {
+  "clips": 18,
+  "emoji": 6,
+  "sfx": 6,
+  "zoom": 18
+ },
+ "decision": {
+  "understanding": "30 s Reel from a vlog, funny style, English captions",
+  "style": "funny",
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 30000,
+   "preset": "reels_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c06",
+     "clips": [
+      "c06",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c20",
+      "c22",
+      "c24"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "trim_silence",
+    "params": {
+     "min_silence_ms": 300,
+     "padding_ms": 100
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "smart_zoom",
+    "params": {
+     "clips": [
+      "c02",
+      "c03",
+      "c06",
+      "c24"
+     ],
+     "scale": 1.2,
+     "anchor": "face"
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "filter",
+    "params": {
+     "look": "vibrant",
+     "intensity": 0.3
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "auto_captions",
+    "params": {
+     "style": "bold_pop",
+     "position": "center",
+     "language": "en",
+     "max_words": 3,
+     "highlight_keywords": true
+    }
+   },
+   {
+    "id": "op_6",
+    "type": "add_emoji",
+    "params": {
+     "items": [
+      {
+       "clip": "c02",
+       "emoji": "👀"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_7",
+    "type": "add_sound_effect",
+    "params": {
+     "items": [
+      {
+       "clip": "c01",
+       "sfx": "whoosh"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_8",
+    "type": "background_music",
+    "params": {
+     "mood": "funny",
+     "volume_db": -20,
+     "duck_under_speech": true
+    }
+   },
+   {
+    "id": "op_9",
+    "type": "voice_enhance",
+    "params": {
+     "denoise": 0.45,
+     "loudness_lufs": -14
+    }
+   }
+  ],
+  "notes": "I open on the line \"you will not believe what just...\" at 0:20 to hook viewers in the first seconds, then 7 more moments in story order for about 29 s. Added tight silence cuts, punch-in zooms on the key lines, bold pop captions, emojis on the reactions and funny music ducked under the voice."
+ },
+ "edit_plan": {
+  "schema_version": "1.0",
+  "project_id": "proj_vlog_reel_en",
+  "source": {
+   "media_id": "vid_vlog_reel_en",
+   "duration_ms": 214642,
+   "width": 2160,
+   "height": 3840
+  },
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 30000,
+   "preset": "reels_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c06",
+     "clips": [
+      "c06",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c20",
+      "c22",
+      "c24"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "trim_silence",
+    "params": {
+     "min_silence_ms": 300,
+     "padding_ms": 100
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "smart_zoom",
+    "params": {
+     "clips": [
+      "c02",
+      "c03",
+      "c06",
+      "c24"
+     ],
+     "scale": 1.2,
+     "anchor": "face"
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "filter",
+    "params": {
+     "look": "vibrant",
+     "intensity": 0.3
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "auto_captions",
+    "params": {
+     "style": "bold_pop",
+     "position": "center",
+     "language": "en",
+     "max_words": 3,
+     "highlight_keywords": true
+    }
+   },
+   {
+    "id": "op_6",
+    "type": "add_emoji",
+    "params": {
+     "items": [
+      {
+       "clip": "c02",
+       "emoji": "👀"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_7",
+    "type": "add_sound_effect",
+    "params": {
+     "items": [
+      {
+       "clip": "c01",
+       "sfx": "whoosh"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_8",
+    "type": "background_music",
+    "params": {
+     "mood": "funny",
+     "volume_db": -20,
+     "duck_under_speech": true
+    }
+   },
+   {
+    "id": "op_9",
+    "type": "voice_enhance",
+    "params": {
+     "denoise": 0.45,
+     "loudness_lufs": -14
+    }
+   }
+  ],
+  "tracks": [
+   {
+    "id": "video",
+    "kind": "video",
+    "items": [
+     {
+      "id": "v0",
+      "from_op": "op_1",
+      "src_in_ms": 20496,
+      "src_out_ms": 23079,
+      "start_ms": 0,
+      "end_ms": 2583,
+      "confidence": 0.9,
+      "reason": "c06 talk score 0.79 hook",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_3"
+       }
+      ]
+     },
+     {
+      "id": "v1",
+      "from_op": "op_1",
+      "src_in_ms": 4107,
+      "src_out_ms": 5763,
+      "start_ms": 2583,
+      "end_ms": 4239,
+      "confidence": 0.92,
+      "reason": "c01 broll score 0.83"
+     },
+     {
+      "id": "v2",
+      "from_op": "op_1",
+      "src_in_ms": 5763,
+      "src_out_ms": 8224,
+      "start_ms": 4239,
+      "end_ms": 6700,
+      "confidence": 0.88,
+      "reason": "c02 talk score 0.76",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_3"
+       }
+      ]
+     },
+     {
+      "id": "v3",
+      "from_op": "op_1",
+      "src_in_ms": 8450,
+      "src_out_ms": 10794,
+      "start_ms": 6700,
+      "end_ms": 9044,
+      "confidence": 0.88,
+      "reason": "c02 talk score 0.76"
+     },
+     {
+      "id": "v4",
+      "from_op": "op_1",
+      "src_in_ms": 11782,
+      "src_out_ms": 14222,
+      "start_ms": 9044,
+      "end_ms": 11484,
+      "confidence": 0.88,
+      "reason": "c02 talk score 0.76",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_3"
+       }
+      ]
+     },
+     {
+      "id": "v5",
+      "from_op": "op_1",
+      "src_in_ms": 14564,
+      "src_out_ms": 16367,
+      "start_ms": 11484,
+      "end_ms": 13287,
+      "confidence": 0.86,
+      "reason": "c03 talk score 0.72",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_3"
+       }
+      ]
+     },
+     {
+      "id": "v6",
+      "from_op": "op_1",
+      "src_in_ms": 16367,
+      "src_out_ms": 18431,
+      "start_ms": 13287,
+      "end_ms": 15351,
+      "confidence": 0.78,
+      "reason": "c04 broll score 0.56"
+     },
+     {
+      "id": "v7",
+      "from_op": "op_1",
+      "src_in_ms": 145888,
+      "src_out_ms": 148918,
+      "start_ms": 15351,
+      "end_ms": 18381,
+      "confidence": 0.77,
+      "reason": "c20 talk score 0.53"
+     },
+     {
+      "id": "v8",
+      "from_op": "op_1",
+      "src_in_ms": 158004,
+      "src_out_ms": 160755,
+      "start_ms": 18381,
+      "end_ms": 21132,
+      "confidence": 0.86,
+      "reason": "c22 talk score 0.73"
+     },
+     {
+      "id": "v9",
+      "from_op": "op_1",
+      "src_in_ms": 168272,
+      "src_out_ms": 175889,
+      "start_ms": 21132,
+      "end_ms": 28749,
+      "confidence": 0.78,
+      "reason": "c24 talk score 0.56",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "captions",
+    "kind": "caption",
+    "items": [
+     {
+      "id": "cap0",
+      "from_op": "op_5",
+      "start_ms": 0,
+      "end_ms": 1107,
+      "text": "you will not",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap1",
+      "from_op": "op_5",
+      "start_ms": 1107,
+      "end_ms": 2214,
+      "text": "believe what just",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap2",
+      "from_op": "op_5",
+      "start_ms": 2214,
+      "end_ms": 2583,
+      "text": "happened!",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap3",
+      "from_op": "op_5",
+      "start_ms": 4239,
+      "end_ms": 5250,
+      "text": "wait, is that",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap4",
+      "from_op": "op_5",
+      "start_ms": 5250,
+      "end_ms": 6262,
+      "text": "really ten thousand",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap5",
+      "from_op": "op_5",
+      "start_ms": 6262,
+      "end_ms": 6600,
+      "text": "rupees?",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap6",
+      "from_op": "op_5",
+      "start_ms": 6800,
+      "end_ms": 7718,
+      "text": "let me show",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap7",
+      "from_op": "op_5",
+      "start_ms": 7718,
+      "end_ms": 8637,
+      "text": "you what I",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap8",
+      "from_op": "op_5",
+      "start_ms": 8637,
+      "end_ms": 8944,
+      "text": "got",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap9",
+      "from_op": "op_5",
+      "start_ms": 9144,
+      "end_ms": 9984,
+      "text": "my mom called",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap10",
+      "from_op": "op_5",
+      "start_ms": 9984,
+      "end_ms": 10824,
+      "text": "in the middle",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap11",
+      "from_op": "op_5",
+      "start_ms": 10824,
+      "end_ms": 11384,
+      "text": "of it",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap12",
+      "from_op": "op_5",
+      "start_ms": 11484,
+      "end_ms": 12565,
+      "text": "the line was",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap13",
+      "from_op": "op_5",
+      "start_ms": 12565,
+      "end_ms": 13287,
+      "text": "crazy long",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap14",
+      "from_op": "op_5",
+      "start_ms": 15351,
+      "end_ms": 16361,
+      "text": "so we decided",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap15",
+      "from_op": "op_5",
+      "start_ms": 16361,
+      "end_ms": 17371,
+      "text": "to try this",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap16",
+      "from_op": "op_5",
+      "start_ms": 17371,
+      "end_ms": 18381,
+      "text": "new place downtown",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap17",
+      "from_op": "op_5",
+      "start_ms": 18381,
+      "end_ms": 19560,
+      "text": "I walked into",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap18",
+      "from_op": "op_5",
+      "start_ms": 19560,
+      "end_ms": 20739,
+      "text": "the glass door",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap19",
+      "from_op": "op_5",
+      "start_ms": 20739,
+      "end_ms": 21132,
+      "text": "again",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap20",
+      "from_op": "op_5",
+      "start_ms": 21132,
+      "end_ms": 22117,
+      "text": "this is the",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap21",
+      "from_op": "op_5",
+      "start_ms": 22117,
+      "end_ms": 23102,
+      "text": "best thing I've",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap22",
+      "from_op": "op_5",
+      "start_ms": 23102,
+      "end_ms": 23759,
+      "text": "ever eaten!",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap23",
+      "from_op": "op_5",
+      "start_ms": 24118,
+      "end_ms": 25120,
+      "text": "this is the",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap24",
+      "from_op": "op_5",
+      "start_ms": 25120,
+      "end_ms": 26123,
+      "text": "view from my",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap25",
+      "from_op": "op_5",
+      "start_ms": 26123,
+      "end_ms": 27126,
+      "text": "room I've been",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap26",
+      "from_op": "op_5",
+      "start_ms": 27126,
+      "end_ms": 28129,
+      "text": "planning this for",
+      "style": "bold_pop|center|en|kw"
+     },
+     {
+      "id": "cap27",
+      "from_op": "op_5",
+      "start_ms": 28129,
+      "end_ms": 28464,
+      "text": "months",
+      "style": "bold_pop|center|en|kw"
+     }
+    ]
+   },
+   {
+    "id": "stickers",
+    "kind": "sticker",
+    "items": [
+     {
+      "id": "st0",
+      "from_op": "op_6",
+      "start_ms": 4439,
+      "end_ms": 5939,
+      "asset_id": "emoji:👀",
+      "text": "👀",
+      "style": "pop_in"
+     }
+    ]
+   },
+   {
+    "id": "sfx",
+    "kind": "sfx",
+    "items": [
+     {
+      "id": "sfx0",
+      "from_op": "op_7",
+      "start_ms": 2433,
+      "end_ms": 3233,
+      "asset_id": "sfx:whoosh"
+     }
+    ]
+   },
+   {
+    "id": "music",
+    "kind": "music",
+    "items": [
+     {
+      "id": "mus0",
+      "from_op": "op_8",
+      "start_ms": 0,
+      "end_ms": 28749,
+      "asset_id": "music:funny",
+      "style": "volume_db=-20;duck=1;fade_out_ms=1500"
+     }
+    ]
+   },
+   {
+    "id": "voice",
+    "kind": "voice",
+    "items": [
+     {
+      "id": "vox0",
+      "from_op": "op_9",
+      "start_ms": 0,
+      "end_ms": 28749,
+      "style": "denoise=0.45;loudness_lufs=-14"
+     }
+    ]
+   },
+   {
+    "id": "effects",
+    "kind": "effect",
+    "items": [
+     {
+      "id": "fx_filter",
+      "from_op": "op_4",
+      "start_ms": 0,
+      "end_ms": 28749,
+      "style": "filter:vibrant;intensity=0.3"
+     }
+    ]
+   }
+  ],
+  "locks": []
+ },
+ "compile_report": {
+  "duration_ms": 28749,
+  "clips_used": [
+   "c06",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c20",
+   "c22",
+   "c24"
+  ],
+  "warnings": []
+ }
+}
