@@ -183,7 +183,7 @@ class RuleBasedDirector : DirectorModel {
                 "max_words" to if (aspect == "9:16") 3 else 6,
                 "highlight_keywords" to (style in setOf("funny", "hype", "energetic", "informative")),
             )
-            if (a.transcript.isEmpty()) notes += "Captions will fill in once speech is transcribed"
+            if (a.transcript.isEmpty()) notes += CAPTIONS_PENDING_NOTE
         }
 
         val sel = out["select_highlights"]?.strList("clips").orEmpty()
@@ -284,3 +284,6 @@ class RuleBasedDirector : DirectorModel {
         }
     }
 }
+
+/** Shown when captions were asked for before the speech model has listened to the video. */
+const val CAPTIONS_PENDING_NOTE = "Captions need the free speech model (Settings → AI Models)"

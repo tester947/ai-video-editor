@@ -23,9 +23,10 @@ The AI director: `RuleBasedDirector` (built in, offline) reads the prompt and th
 
 ### Build
 
-Needs JDK 17+ and the Android SDK (platform 36).
+Needs JDK 17+, the Android SDK (platform 36), NDK 28.2 and CMake 3.22 (Android Studio installs them on first build).
 
 ```
+git submodule update --init         # whisper.cpp for auto captions
 ./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:assembleRelease      # minified, signed with the debug key for testing
 ./gradlew :app:testDebugUnitTest    # golden-vector tests
@@ -33,9 +34,13 @@ Needs JDK 17+ and the Android SDK (platform 36).
 
 Or open the folder in Android Studio and press Run.
 
+### Auto captions
+
+English speech-to-text runs on the phone with [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), built from the `third_party/whisper.cpp` submodule through `app/src/main/cpp`. The app downloads the `ggml-base.en-q5_1.bin` model (57 MB, checked by SHA-256) once from Hugging Face when the user taps Download in Captions → Auto or Settings → AI Models.
+
 ### Not in this version yet
 
-- Speech-to-text auto captions (Whisper), background/object removal, noise reduction: need optional model downloads.
+- Background/object removal, noise reduction: need optional model downloads.
 - Reverse and stabilise.
 - Sign-in and cloud sync (the app is offline-first; the Google/Email buttons explain this and continue offline).
 - Screen recording (the Home tile is a photo slideshow instead).

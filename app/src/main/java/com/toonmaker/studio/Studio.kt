@@ -72,6 +72,9 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
     val favorites = db.projects().observeFavorites()
     val exporter = Exporter(context)
     val director = FallbackDirector(primary = null)
+    val speech = com.toonmaker.studio.engine.speech.SpeechModel(context)
+    /** Progress of speech-to-text: null when idle, else 0..1 and a label. */
+    val listenProgress = MutableStateFlow<Pair<Float, String>?>(null)
 
     private val _open = MutableStateFlow<OpenProject?>(null)
     val open: StateFlow<OpenProject?> = _open
@@ -261,6 +264,34 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         return idx
     }
 
+    /**
+     * Transcribes the project's video once (English, on-device Whisper) and caches the result in
+     * the analysis. Returns the phrases, or throws [Transcriber.Unavailable] with a friendly reason.
+     */
+    suspend fun ensureTranscript(onProgress: (Float, String) -> Unit = { _, _ -> }): List<com.toonmaker.studio.ai.director.TranscriptSegment> {
+        val analysis = ensureAnalysis() ?: return emptyList()
+        if (analysis.transcript.isNotEmpty()) return analysis.transcript
+        val cur = _open.value ?: return emptyList()
+        val T = com.toonmaker.studio.engine.speech.Transcriber
+        listenProgress.value = 0f to "Reading audio"
+        try {
+            val words = T.transcribe(context, speech, Uri.parse(cur.entity.sourceUri)) { p, l ->
+                listenProgress.value = p to l
+                onProgress(p, l)
+            }
+            val phrases = T.phrases(words)
+            val updated = analysis.copy(
+                transcript = phrases, language = "en",
+                speechRatio = T.speechRatio(words, analysis.durationMs),
+            )
+            _open.value = _open.value?.copy(analysis = updated)
+            saveNow()
+            return phrases
+        } finally {
+            listenProgress.value = null
+        }
+    }
+
     private val stepNames = listOf("Reading video", "Detecting scenes", "Reading audio", "Finding highlights", "Directing the edit", "Preparing edit plan")
     private fun updateSteps(current: String) {
         val idx = stepNames.indexOf(current).let { if (it < 0) stepNames.size else it }
@@ -286,11 +317,21 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
                 template = pendingTemplate,
             )
             val decision = director.direct(request)
+            // Captions asked for and the speech model is installed: listen to the video first.
+            var used = analysis
+            if (decision.intents.any { it.type == "auto_captions" } && analysis.transcript.isEmpty() && speech.isInstalled()) {
+                runCatching {
+                    ensureTranscript { p, _ -> aiProgress.value = (0.85f + 0.1f * p) to "Listening to speech" }
+                }.onFailure { android.util.Log.w("ToonMaker", "captions skipped", it) }
+                used = _open.value?.analysis ?: analysis
+            }
+            val finalDecision = if (used.transcript.isNotEmpty() && decision.notes.contains(com.toonmaker.studio.ai.director.CAPTIONS_PENDING_NOTE))
+                decision.copy(notes = decision.notes.replace(com.toonmaker.studio.ai.director.CAPTIONS_PENDING_NOTE, "Captions made from the speech").trim()) else decision
             aiProgress.value = 0.95f to "Preparing edit plan"
             updateSteps("Preparing edit plan")
-            val (compiled, report) = withContext(Dispatchers.Default) { PlanCompiler.compile(decision, analysis, cur.entity.id) }
+            val (compiled, report) = withContext(Dispatchers.Default) { PlanCompiler.compile(finalDecision, used, cur.entity.id) }
             val merged = PlanOps.mergeAi(cur.plan, compiled)
-            val d = AiDraft(prompt, decision, merged, report, director.lastUsed, cur.plan)
+            val d = AiDraft(prompt, finalDecision, merged, report, director.lastUsed, cur.plan)
             _draft.value = d
             aiProgress.value = 1f to "Done"
             aiSteps.value = stepNames.map { it to true }

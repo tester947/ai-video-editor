@@ -74,6 +74,31 @@ object PlanOps {
         return if (kind == TrackKind.VIDEO) retime(p) else p
     }
 
+    /**
+     * Places transcript phrases (source-video times) on the timeline: each phrase is cut to the
+     * source clips that are actually used, shifted to where they play and scaled by clip speed.
+     * Replaces earlier automatic captions ("acap_*") and keeps manual ones.
+     */
+    fun autoCaptions(plan: EditPlan, phrases: List<com.toonmaker.studio.ai.director.TranscriptSegment>, style: String): EditPlan {
+        val out = mutableListOf<PlanItem>()
+        var n = 0
+        for (v in plan.videoItems) {
+            val a = v.assetId
+            if (a != null && a != "source") continue // only the main video has a transcript
+            val sp = speedOf(v)
+            for (ph in phrases) {
+                val s = maxOf(ph.startMs, v.srcIn)
+                val e = minOf(ph.endMs, v.srcOut)
+                if (e - s < 200) continue
+                val t0 = v.start + ((s - v.srcIn) / sp).toLong()
+                val t1 = minOf(v.end, v.start + ((e - v.srcIn) / sp).toLong())
+                if (t1 - t0 < 150) continue
+                out += PlanItem("acap_${n++}", startMs = t0, endMs = t1, text = ph.text, style = style)
+            }
+        }
+        return mapItems(plan, TrackKind.CAPTION) { items -> (items.filterNot { it.id.startsWith("acap_") } + out).sortedBy { it.start } }
+    }
+
     fun itemAt(plan: EditPlan, tMs: Long): PlanItem? =
         plan.videoItems.firstOrNull { tMs >= it.start && tMs < it.end } ?: plan.videoItems.lastOrNull()
 

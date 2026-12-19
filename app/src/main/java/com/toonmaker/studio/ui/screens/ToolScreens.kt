@@ -269,7 +269,7 @@ fun ZoomScreen() {
 fun CaptionsScreen() {
     val studio = LocalStudio.current
     val nav = LocalNav.current
-    var tab by remember { mutableIntStateOf(1) }
+    var tab by remember { mutableIntStateOf(0) }
     var text by remember { mutableStateOf("") }
     var dur by remember { mutableFloatStateOf(2f) }
     val o0 = studio.open.value ?: return
@@ -285,8 +285,7 @@ fun CaptionsScreen() {
         PillTabs(listOf("Auto", "Manual", "Style"), tab, { tab = it })
         when (tab) {
             0 -> {
-                SoonBanner("Auto captions need speech-to-text. The free Whisper speech model plugs in here once it's packaged for the app (see AI Models). Until then, add captions in Manual: they get the same styles and the AI director still places them.")
-                OutlineButton("Open AI Models", { nav.navigate(R.MODELS) }, Modifier.padding(horizontal = 16.dp))
+                AutoCaptionsTab(style) { tab = 2 }
             }
             1 -> {
                 OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text("Caption text at ${fmtTime(ctl.positionMs)}") }, maxLines = 3)
@@ -298,10 +297,21 @@ fun CaptionsScreen() {
                     text = ""; ctl.seek(start + (dur * 1000).toLong())
                 }, Modifier.padding(16.dp), enabled = text.isNotBlank(), icon = Icons.Filled.Add)
                 o.plan.items(TrackKind.CAPTION).forEach { c ->
+                    var editing by remember(c.id) { mutableStateOf(false) }
+                    var draft by remember(c.id, c.text) { mutableStateOf(c.text ?: "") }
                     Row(Modifier.fillMaxWidth().clickable { ctl.seek(c.start) }.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(fmtTimeFine(c.start), color = Tm.Ai, fontSize = 12.sp, modifier = Modifier.width(56.dp))
-                        Text(c.text ?: "", color = Tm.Text, modifier = Modifier.weight(1f))
-                        if (c.isAi) AiBadge()
+                        if (editing) {
+                            OutlinedTextField(draft, { draft = it }, Modifier.weight(1f), singleLine = true)
+                            IconButton(onClick = {
+                                editing = false
+                                if (draft.isNotBlank() && draft != c.text) studio.edit("Edit caption") { PlanOps.updateItem(it, TrackKind.CAPTION, c.id) { x -> x.copy(text = draft.trim()) } }
+                            }) { Icon(Icons.Filled.Check, "Save", tint = Tm.Success) }
+                        } else {
+                            Text(c.text ?: "", color = Tm.Text, modifier = Modifier.weight(1f))
+                            if (c.isAi) AiBadge()
+                            IconButton(onClick = { ctl.seek(c.start); editing = true }) { Icon(Icons.Filled.Edit, "Edit", tint = Tm.Muted) }
+                        }
                         IconButton(onClick = { studio.edit("Delete caption") { PlanOps.removeItem(it, TrackKind.CAPTION, c.id) } }) { Icon(Icons.Filled.Delete, "Delete", tint = Tm.Muted) }
                     }
                 }
@@ -425,6 +435,56 @@ fun StickersScreen() {
                 if (s.isAi) AiBadge()
                 IconButton(onClick = { studio.edit("Delete sticker") { PlanOps.removeItem(it, TrackKind.STICKER, s.id) } }) { Icon(Icons.Filled.Delete, "Delete", tint = Tm.Muted) }
             }
+        }
+    }
+}
+
+
+/** Captions → Auto: listens to the video with on-device Whisper (English) and fills the caption track. */
+@Composable
+private fun AutoCaptionsTab(style: String, openStyle: () -> Unit) {
+    val studio = LocalStudio.current
+    val ctx = LocalContext.current
+    val model by studio.speech.state.collectAsState()
+    val listening by studio.listenProgress.collectAsState()
+    val open by studio.open.collectAsState()
+    val autoCount = open?.plan?.items(TrackKind.CAPTION)?.count { it.id.startsWith("acap_") } ?: 0
+    var error by remember { mutableStateOf<String?>(null) }
+    Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Hint("Turns the speech in your video into English captions, timed word by word. Runs on your phone, nothing is uploaded.")
+        if (model !is com.toonmaker.studio.engine.speech.SpeechModel.State.Ready) {
+            SpeechModelCard()
+        } else {
+            val l = listening
+            if (l != null) {
+                Card(Modifier.fillMaxWidth()) {
+                    Text("${l.second}… ${(l.first * 100).toInt()}%", color = Tm.Text, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(8.dp))
+                    LinearProgressIndicator(progress = { l.first }, Modifier.fillMaxWidth(), color = Tm.Ai, trackColor = Tm.Raised)
+                    Text("Long videos take a while. Keep the app open.", color = Tm.Muted, fontSize = 12.sp)
+                }
+            } else {
+                GradientButton(if (autoCount > 0) "Generate again" else "Generate captions", onClick = {
+                    error = null
+                    studio.scope.launch {
+                        try {
+                            val phrases = studio.ensureTranscript()
+                            if (phrases.isEmpty()) error = "No speech found in this video."
+                            else {
+                                studio.edit("Auto captions") { PlanOps.autoCaptions(it, phrases, style) }
+                                Toast.makeText(ctx, "Captions added", Toast.LENGTH_SHORT).show()
+                            }
+                        } catch (t: Throwable) {
+                            error = t.message ?: "Couldn't make captions"
+                        }
+                    }
+                }, icon = Icons.Filled.ClosedCaption)
+                if (autoCount > 0) {
+                    Text("$autoCount captions on the timeline. Tap Style to change the look, or Manual to fix a word.", color = Tm.Success, fontSize = 13.sp)
+                    OutlineButton("Change style", openStyle)
+                }
+            }
+            error?.let { Text(it, color = Tm.Warning, fontSize = 13.sp) }
         }
     }
 }
