@@ -514,6 +514,12 @@
   }
  ],
  "prompt_text": "<|im_start|>system\nYou are Director, the AI film editor in a mobile video app. Make every creative decision yourself like a professional director and answer with one Director Decision JSON object only.<|im_end|>\n<|im_start|>user\nREQUEST: remove the music\nVIDEO: 0:55 (55.0s) 720x1280 portrait | speech 0% lang none | music no | noise low | faces up to 2 | scenes street,beach,mountain,outdoor\nUSABLE: 55.0s in 18 clips\nCLIPS (id start len kind score faces motion [events] \"speech\"):\nc00 0.0 3.3s broll .29 f1 m.3\nc01 3.3 3.9s broll .31 m.5\nc02 7.2 3.9s broll .24 m.5\nc03 11.0 3.9s broll .23 m.3\nc04 14.9 3.9s broll .33 m.3\nc05 18.8 2.4s broll .39 f2 m.5\nc06 21.2 2.4s broll .32 f2 m.5\nc07 23.6 4.0s action .31 f1 m.6\nc08 27.5 4.0s action .29 f1 m.6\nc09 31.5 2.3s broll .20 f1\nc10 33.7 2.3s broll .32 f1\nc11 36.0 2.5s broll .30 f2 m.3\nc12 38.6 2.5s broll .24 f2 m.3\nc13 41.1 2.7s broll .28 m.3\nc14 43.8 2.7s broll .39 m.3\nc15 46.6 2.6s broll .40 m.3\nc16 49.1 2.6s broll .31 m.3\nc17 51.7 3.3s broll .33 m.4\nCURRENT PLAN: {\"understanding\":\"20 s Reel from a travel video, cinematic style\",\"style\":\"cinematic\",\"output\":{\"aspect\":\"9:16\",\"target_duration_ms\":20000,\"preset\":\"reels_1080\"},\"intents\":[{\"id\":\"op_1\",\"type\":\"select_highlights\",\"params\":{\"hook\":\"c15\",\"clips\":[\"c15\",\"c04\",\"c06\",\"c10\",\"c14\",\"c17\",\"c05\"]}},{\"id\":\"op_2\",\"type\":\"transitions\",\"params\":{\"style\":\"crossfade\",\"duration_ms\":500}},{\"id\":\"op_3\",\"type\":\"filter\",\"params\":{\"look\":\"cinematic\",\"intensity\":0.5}},{\"id\":\"op_4\",\"type\":\"background_music\",\"params\":{\"mood\":\"epic\",\"volume_db\":-12,\"duck_under_speech\":false}}],\"notes\":\"I open on the strongest shot at 0:46 to hook viewers in the first seconds, then 6 more moments building to the strongest shot for about 20 s. Added epic music.\"}\nRevise the current plan to follow the new request; keep everything the user did not ask to change.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "limits": {
+  "clips": 18,
+  "emoji": 6,
+  "sfx": 6,
+  "zoom": 18
+ },
  "decision": {
   "understanding": "20 s Reel from a travel video, cinematic style, no music",
   "style": "cinematic",

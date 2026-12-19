@@ -17,7 +17,7 @@ object PlanCompiler { fun compile(decision: DirectorDecision, analysis: Analysis
 3. **Prompt**: `chatml_prompt(build_messages(prompt, analysis, currentPlan))` (`director/prompt.py`). The system prompt for the fine-tuned model is `prompts/system_tuned.txt`.
 4. **Generate** with llama.cpp:
    - model: `director-Q4_K_M.gguf`
-   - grammar: `grammar/director-decision.gbnf` (output always parses)
+   - grammar: `grammar/director-decision.gbnf` (output always parses). Better: build it per request from `schema_for_request(prompt, analysis)` (`director/limits.py`) with llama.cpp's `json_schema_to_grammar`, which caps how many clips / emoji / sound effects the model may list for the requested length. Fewer tokens = faster on phones. Golden files carry the expected `limits`.
    - temperature 0 (greedy), `n_predict` 900, stop on `<|im_end|>`, context 4096
    - keep the KV cache of the system prompt between requests
 5. **Guards**: `apply_guards(decision, prompt, analysis)` (`director/guards.py`) enforces literal asks the model may miss (stated length, platform format, "no music", "no emoji", "no captions", caption language). Port it too.

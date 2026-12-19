@@ -14,6 +14,7 @@ from director.briefs import Brief  # noqa: E402
 from director.clips import build_clips  # noqa: E402
 from director.compiler import compile_plan  # noqa: E402
 from director.expert import direct  # noqa: E402
+from director.limits import limits_for_request  # noqa: E402
 from director.prompt import SYSTEM_PROMPT, SYSTEM_PROMPT_TUNED, build_messages, chatml_prompt  # noqa: E402
 from director.synth import generate_analysis  # noqa: E402
 
@@ -40,7 +41,7 @@ def main():
         case = {"name": name, "user_prompt": prompt, "analysis": analysis, "current_plan": current,
                 "clips": [asdict(c) for c in build_clips(analysis)],
                 "prompt_text": chatml_prompt(build_messages(prompt, analysis, current, tuned=True)),
-                "decision": decision, "edit_plan": plan, "compile_report": report}
+                "limits": limits_for_request(prompt, analysis), "decision": decision, "edit_plan": plan, "compile_report": report}
         json.dump(case, open(os.path.join(gdir, f"{name}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         index.append(name)
     json.dump(index, open(os.path.join(gdir, "index.json"), "w"), indent=1)

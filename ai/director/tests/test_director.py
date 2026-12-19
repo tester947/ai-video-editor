@@ -83,6 +83,16 @@ class DirectorTests(unittest.TestCase):
         self.assertEqual([i["id"] for i in g["intents"]], [f"op_{k + 1}" for k in range(len(g["intents"]))])
         jsonschema.validate(g, DECISION_SCHEMA)
 
+    def test_request_limits_tighten_grammar(self):
+        from director.limits import limits_for_request, schema_for_request
+        a, _ = generate_analysis(random.Random(11), "vlog")
+        short = limits_for_request("make a 15 sec reel", a)
+        everything = limits_for_request("keep everything, just clean it up", a)
+        self.assertLess(short["clips"], everything["clips"])
+        s = schema_for_request("make a 15 sec reel", a)
+        sel = next(x for x in s["properties"]["intents"]["items"]["anyOf"] if x["properties"]["type"]["const"] == "select_highlights")
+        self.assertEqual(sel["properties"]["params"]["properties"]["clips"]["maxItems"], short["clips"])
+
     def test_golden_vectors_are_current(self):
         gdir = os.path.join(ROOT, "golden")
         for name in json.load(open(os.path.join(gdir, "index.json"))):
