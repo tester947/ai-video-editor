@@ -117,6 +117,7 @@ fun HomeScreen() {
             QuickTile("Slideshow", Icons.Filled.PhotoLibrary, Modifier.weight(1f)) {
                 photos.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
+            QuickTile("Record", Icons.Filled.ScreenshotMonitor, Modifier.weight(1f)) { nav.navigate(R.SCREEN_RECORD) }
         }
         SectionTitle("Recent Projects", "See All") { nav.navigate(R.PROJECTS) }
         if (projects.isEmpty()) {

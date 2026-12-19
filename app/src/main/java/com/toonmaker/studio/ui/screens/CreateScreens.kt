@@ -60,11 +60,13 @@ fun ProjectTypeScreen() {
         Triple("Manual Edit", "Full control on the timeline", Icons.Filled.Edit) to "manual",
         Triple("From Template", "Ready-made styles", Icons.Filled.Dashboard) to "template",
         Triple("AI Short Video", "Long video to a short", Icons.Filled.ContentCut) to "short",
+        Triple("Record Screen", "Record your phone screen, then edit", Icons.Filled.ScreenshotMonitor) to "screen",
     )
     Screen("Create Project", onBack = { nav.popBackStack() }, bottom = {
         GradientButton("Continue", onClick = {
             val flow = options[sel].second
             if (flow == "template") nav.navigate(R.TEMPLATES)
+            else if (flow == "screen") nav.navigate(R.SCREEN_RECORD)
             else if (studio.pendingImport.value.isNotEmpty()) { studio.pendingFlow = flow; nav.navigate(R.TRIM) }
             else startFlow(studio, nav, flow)
         }, icon = Icons.AutoMirrored.Filled.ArrowForward)
