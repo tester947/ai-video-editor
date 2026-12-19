@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.toonmaker.studio.**$$serializer { *; }
+-keepclassmembers class com.toonmaker.studio.** { *** Companion; }
+-keepclasseswithmembers class com.toonmaker.studio.** { kotlinx.serialization.KSerializer serializer(...); }

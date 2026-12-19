@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- clapper top -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,38 L74,32 L75.5,38.5 L35.5,44.5 Z" />
+    <!-- body -->
+    <path android:fillColor="#FFFFFF" android:pathData="M35,47 L75,47 L75,74 Q75,77 72,77 L38,77 Q35,77 35,74 Z" />
+    <!-- play glyph -->
+    <path android:fillColor="#7C3AED" android:pathData="M49,53 L63,62 L49,71 Z" />
+    <!-- AI sparkle -->
+    <path android:fillColor="#22D3EE" android:pathData="M78,26 L80,31 L85,33 L80,35 L78,40 L76,35 L71,33 L76,31 Z" />
+</vector>

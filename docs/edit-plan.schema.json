@@ -22,7 +22,7 @@
       "type": "object",
       "required": ["aspect"],
       "properties": {
-        "aspect": { "enum": ["9:16", "16:9", "1:1", "4:5"] },
+        "aspect": { "enum": ["9:16", "16:9", "1:1", "4:5", "3:4", "21:9"], "description": "The AI director only outputs the first four; 3:4 and 21:9 can be picked by hand in the app." },
         "target_duration_ms": { "type": "integer", "minimum": 1000 },
         "preset": { "enum": ["shorts_1080", "reels_1080", "youtube_1080", "whatsapp_720", "custom"] }
       }

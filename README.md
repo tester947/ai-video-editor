@@ -1,6 +1,42 @@
-# ai-video-editor
-ai-video-editor
+# ToonMaker AI Studio
 
-AI-powered Android video editor: upload a video, describe the edit, get a finished short.
+AI-first Android video editor: pick a video, tell the AI director what you want, review the plan, and export a finished short. Free, open source and fully offline.
 
 See [docs/BLUEPRINT.md](docs/BLUEPRINT.md) for the product blueprint and [docs/edit-plan.schema.json](docs/edit-plan.schema.json) for the Edit Plan data model.
+
+## The Android app (`app/`)
+
+Kotlin, Jetpack Compose (Material 3), Media3 Transformer / CompositionPlayer, Room. Min Android 10 (API 29), target API 36.
+
+| Area | Where |
+| --- | --- |
+| Edit Plan model, manual edit ops, undo/redo | `core/plan/` |
+| AI director contract (`DirectorModel`), candidate clips, plan compiler, rule-based director | `ai/director/` |
+| On-device analysis: scenes, motion, faces, silences, highlights | `ai/analysis/` |
+| Plan to Media3 composition (preview = export), overlays, timed effects, export | `engine/render/` |
+| Generated music, sound effects, voice effects, mixing, recording, text-to-speech | `engine/audio/` |
+| 38 screens, theme, components, navigation | `ui/` |
+
+How it fits together: every edit, AI or manual, changes the Edit Plan JSON. `PlanRenderer` turns the plan into a Media3 `Composition`; the same composition plays in the editor (`CompositionPlayer`) and renders on export (`Transformer`), so the preview always matches the file.
+
+The AI director: `RuleBasedDirector` (built in, offline) reads the prompt and the Analysis Index and writes a Director Decision; `PlanCompiler` (a port of `ai/director/director/compiler.py`) turns it into the Edit Plan. The on-device LLM director from `ai/director/` plugs in behind the same `DirectorModel` interface via `FallbackDirector`. `GoldenVectorsTest` checks the Kotlin clip builder and compiler against the Python reference's golden vectors.
+
+### Build
+
+Needs JDK 17+ and the Android SDK (platform 36).
+
+```
+./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:assembleRelease      # minified, signed with the debug key for testing
+./gradlew :app:testDebugUnitTest    # golden-vector tests
+```
+
+Or open the folder in Android Studio and press Run.
+
+### Not in this version yet
+
+- Speech-to-text auto captions (Whisper), background/object removal, noise reduction: need optional model downloads.
+- Reverse and stabilise.
+- Sign-in and cloud sync (the app is offline-first; the Google/Email buttons explain this and continue offline).
+- Screen recording (the Home tile is a photo slideshow instead).
+- Telugu and Hindi UI strings (captions and text-to-speech already support them).
