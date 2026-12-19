@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toonmaker.app/schemas/analysis-index/1.0",
+  "title": "Analysis Index",
+  "description": "What the on-device analysis engine knows about one imported video. Built once per import and cached. Input to the AI director.",
+  "type": "object",
+  "required": ["media_id", "duration_ms", "width", "height", "scenes", "transcript", "highlights"],
+  "properties": {
+    "media_id": { "type": "string" },
+    "duration_ms": { "type": "integer", "minimum": 1 },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "fps": { "type": "number", "minimum": 1 },
+    "language": { "type": "string", "description": "Main spoken language, ISO 639-1 (en, hi, te, ...), or 'none'." },
+    "speech_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+    "has_music": { "type": "boolean", "description": "Source audio already contains music." },
+    "noise_level": { "type": "number", "minimum": 0, "maximum": 1, "description": "Background noise estimate, 0 clean to 1 very noisy." },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "motion": { "type": "number", "minimum": 0, "maximum": 1 },
+          "faces": { "type": "integer", "minimum": 0 },
+          "label": { "type": "string", "description": "Optional coarse label from a classifier, e.g. 'outdoor', 'screen', 'food'." }
+        }
+      }
+    },
+    "transcript": {
+      "type": "array",
+      "description": "Speech segments (sentence-ish) from whisper.cpp.",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms", "text"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string" },
+          "speaker": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "audio_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms", "type"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "type": { "enum": ["laughter", "applause", "cheer", "music", "scream", "gasp", "crowd", "engine", "water", "wind", "animal", "explosion"] }
+        }
+      }
+    },
+    "silences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "highlights": {
+      "type": "array",
+      "description": "Highlight score per fixed window (usually 1 s or 2 s), 0 dull to 1 peak.",
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms", "score"],
+        "properties": {
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}
