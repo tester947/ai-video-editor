@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from director.briefs import Brief  # noqa: E402
 from director.expert import direct  # noqa: E402
-from director.metrics import score_example, summarize  # noqa: E402
+from director.guards import apply_guards  # noqa: E402
+from director.metrics import extract_json, score_example, summarize  # noqa: E402
 from director.prompt import SYSTEM_PROMPT, chatml_prompt, dump_decision  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,24 +57,38 @@ def main():
     ap.add_argument("--zero-shot", action="store_true", help="use the long rule-filled system prompt (for untuned models)")
     ap.add_argument("--no-grammar", action="store_true")
     ap.add_argument("--n-predict", type=int, default=900)
+    ap.add_argument("--guards", action="store_true", help="apply director/guards.py to the output before scoring (as the app does)")
+    ap.add_argument("--rescore", default=None, help="re-score the outputs saved in an earlier results file instead of generating")
     args = ap.parse_args()
     name = args.name or args.backend
     rows = [json.loads(l) for l in gzip.open(args.data, "rt", encoding="utf-8")]
     if args.limit:
         rows = rows[: args.limit]
+    saved = {}
+    if args.rescore:
+        saved = {e["id"]: e for e in json.load(open(args.rescore, encoding="utf-8"))["examples"]}
+        rows = [r for r in rows if r["id"] in saved]
     results = []
     for i, r in enumerate(rows):
         meta = r["meta"]
         ref = json.loads(r["messages"][2]["content"])
         t0 = time.time()
         timings = {}
-        if args.backend == "expert":
+        if args.rescore:
+            raw = saved[r["id"]]["output"]
+            timings = {k2: saved[r["id"]].get(k1) for k1, k2 in (("prompt_tokens", "prompt_n"), ("gen_tokens", "predicted_n"),
+                                                                   ("gen_tok_s", "predicted_per_second"), ("prefill_tok_s", "prompt_per_second"))}
+        elif args.backend == "expert":
             raw = dump_decision(direct(meta["analysis"], Brief(**meta["brief"])))
         else:
             msgs = r["messages"][:2]
             if args.zero_shot:
                 msgs = [{"role": "system", "content": SYSTEM_PROMPT}, msgs[1]]
             raw, timings = llama_complete(args.url, chatml_prompt(msgs), not args.no_grammar, args.n_predict)
+        if args.guards:
+            dec = extract_json(raw)
+            if isinstance(dec, dict):
+                raw = dump_decision(apply_guards(dec, meta["prompt"], meta["analysis"])[0])
         m = score_example(raw, meta["analysis"], meta["brief"], ref)
         m.update({"id": r["id"], "seconds": round(time.time() - t0, 2), "prompt": meta["prompt"], "output": raw,
                   "prompt_tokens": timings.get("prompt_n"), "gen_tokens": timings.get("predicted_n"),

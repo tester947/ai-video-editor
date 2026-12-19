@@ -1,0 +1,8 @@
+# data generation, compiler, evaluation (pure Python)
+jsonschema>=4.20
+# training / export only
+torch>=2.6
+transformers>=5.0
+peft>=0.17
+gguf
+huggingface_hub

@@ -1,0 +1,5 @@
+runs/
+out/
+*.gguf
+*.safetensors
+__pycache__/
