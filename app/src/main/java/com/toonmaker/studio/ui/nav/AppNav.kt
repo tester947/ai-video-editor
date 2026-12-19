@@ -28,6 +28,8 @@ object R {
     const val SFX = "sfx"; const val MUSIC = "music"; const val VOICE = "voice"; const val AI_TOOLS = "ai_tools"; const val TEMPLATES = "templates"
     const val EXPORT = "export"; const val EXPORTING = "exporting"; const val DONE = "export_done"
     const val SETTINGS = "settings"; const val MODELS = "ai_models"; const val HELP = "help"; const val CROP = "crop"; const val SPEED = "speed"
+    const val CLIP_TOOL = "clip_tool"
+    fun clipTool(kind: String) = "$CLIP_TOOL/$kind"
 }
 
 @Composable
@@ -79,6 +81,7 @@ fun AppNav(studio: Studio) {
             composable(R.SETTINGS) { SettingsScreen() }
             composable(R.MODELS) { AiModelsScreen() }
             composable(R.HELP) { HelpScreen() }
+            composable("${R.CLIP_TOOL}/{kind}") { e -> ClipToolScreen(e.arguments?.getString("kind") ?: ClipToolKind.REVERSE) }
         }
     }
 }

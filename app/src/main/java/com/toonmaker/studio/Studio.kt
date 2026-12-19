@@ -211,6 +211,49 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         }
     }
 
+    // ------------------------------------------------------------------ clip tools
+    data class ClipJob(val title: String, val itemId: String, val progress: Float = 0f, val label: String = "Starting",
+                       val error: String? = null, val done: Boolean = false)
+    val clipJob = MutableStateFlow<ClipJob?>(null)
+    private var clipJobHandle: Job? = null
+
+    /** Runs a frame/audio tool on one video clip and swaps the clip for the processed file. */
+    fun runClipTool(itemId: String, tool: com.toonmaker.studio.engine.process.ClipTool) {
+        val cur = _open.value ?: return
+        val item = cur.plan.videoItems.firstOrNull { it.id == itemId } ?: return
+        if (item.assetId?.startsWith("image:") == true) { clipJob.value = ClipJob(tool.title, itemId, error = "This works on video clips, not photos."); return }
+        clipJobHandle?.cancel()
+        clipJob.value = ClipJob(tool.title, itemId)
+        clipJobHandle = scope.launch {
+            try {
+                val uri = com.toonmaker.studio.engine.render.PlanRenderer.uriFor(item, cur.entity.sourceUri, cur.media)
+                val end = if (item.srcOut > item.srcIn) item.srcOut else withContext(Dispatchers.IO) { VideoAnalyzer.info(context, uri).durationMs }
+                val out = com.toonmaker.studio.engine.process.ClipTools.run(context, tool, uri, item.srcIn, end, File(context.filesDir, "media")) { p, l ->
+                    clipJob.value = clipJob.value?.copy(progress = p, label = l)
+                }
+                val dur = withContext(Dispatchers.IO) { com.toonmaker.studio.engine.render.PlanRenderer.probeDurationUs(context, Uri.fromFile(out)) / 1000 }
+                val now = _open.value ?: return@launch
+                val key = "fx" + System.currentTimeMillis()
+                _open.value = now.copy(media = now.media + (key to Uri.fromFile(out).toString()))
+                edit(tool.title) { p ->
+                    PlanOps.updateItem(p, com.toonmaker.studio.core.plan.TrackKind.VIDEO, itemId) {
+                        it.copy(assetId = "media:$key", srcInMs = 0, srcOutMs = if (dur > 0) dur else end - item.srcIn)
+                    }
+                }
+                clipJob.value = clipJob.value?.copy(progress = 1f, label = "Done", done = true)
+            } catch (c: kotlinx.coroutines.CancellationException) {
+                clipJob.value = null
+                throw c
+            } catch (t: Throwable) {
+                android.util.Log.w("ToonMaker", "clip tool failed", t)
+                clipJob.value = clipJob.value?.copy(error = t.message ?: "Something went wrong")
+            }
+        }
+    }
+
+    fun cancelClipTool() { clipJobHandle?.cancel(); clipJob.value = null }
+    fun clearClipJob() { if (clipJob.value?.let { it.done || it.error != null } == true) clipJob.value = null }
+
     fun undo() {
         val cur = _open.value ?: return
         val (p, l) = history.undo(cur.plan) ?: return

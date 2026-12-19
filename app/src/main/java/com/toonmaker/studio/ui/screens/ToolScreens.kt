@@ -80,7 +80,6 @@ fun EditToolsScreen() {
     val nav = LocalNav.current
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    var soon by remember { mutableStateOf<String?>(null) }
     var trim by remember { mutableStateOf(false) }
     var volume by remember { mutableStateOf(false) }
     val merge = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { u ->
@@ -101,8 +100,8 @@ fun EditToolsScreen() {
             Triple("Rotate", Icons.Filled.RotateRight) { clip?.let { c -> val r = ((c.styleMap()["rotate"]?.toIntOrNull() ?: 0) + 90) % 360; studio.edit("Rotate") { PlanOps.setStyleKey(it, c.id, "rotate", if (r == 0) null else r.toString()) } } },
             Triple("Flip", Icons.Filled.Flip) { clip?.let { c -> val f = c.styleMap()["flip_h"] == "1"; studio.edit("Flip") { PlanOps.setStyleKey(it, c.id, "flip_h", if (f) null else "1") } } },
             Triple("Speed", Icons.Filled.Speed) { nav.navigate(R.SPEED) },
-            Triple("Reverse", Icons.Filled.FastRewind) { soon = "Reverse" },
-            Triple("Stabilize", Icons.Filled.Vibration) { soon = "Stabilize" },
+            Triple("Reverse", Icons.Filled.FastRewind) { nav.navigate(R.clipTool(ClipToolKind.REVERSE)) },
+            Triple("Stabilize", Icons.Filled.Vibration) { nav.navigate(R.clipTool(ClipToolKind.STABILIZE)) },
             Triple("Frame", Icons.Filled.AspectRatio) { nav.navigate(R.ASPECT) },
             Triple("Freeze", Icons.Filled.AcUnit) {
                 val c = clip ?: return@Triple
@@ -125,15 +124,10 @@ fun EditToolsScreen() {
             Triple("Delete", Icons.Filled.Delete) { clip?.let { c -> if (o.plan.videoItems.size > 1) studio.edit("Delete clip") { PlanOps.removeItem(it, TrackKind.VIDEO, c.id) } else Toast.makeText(ctx, "Can't delete the only clip", Toast.LENGTH_SHORT).show() } },
         )
         LazyVerticalGrid(GridCells.Fixed(4), Modifier.height(330.dp), contentPadding = PaddingValues(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), userScrollEnabled = false) {
-            items(tools) { (label, icon, go) -> ToolTile(icon, label, go, badge = if (label == "Reverse" || label == "Stabilize") "Soon" else null) }
+            items(tools) { (label, icon, go) -> ToolTile(icon, label, go) }
         }
         if (trim && clip != null) TrimClipDialog(o, clip) { trim = false }
         if (volume && clip != null) VolumeDialog(clip) { volume = false }
-    }
-    soon?.let { s ->
-        AlertDialog(onDismissRequest = { soon = null }, confirmButton = { TextButton(onClick = { soon = null }) { Text("OK") } },
-            title = { Text("$s is coming soon") },
-            text = { Text("$s needs a frame-by-frame processor that isn't in this first version. Everything else on this screen works now.") })
     }
 }
 
