@@ -72,12 +72,12 @@ object PlanRenderer {
         val videoItems = plan.videoItems.ifEmpty {
             listOf(PlanItem("v0", srcInMs = 0, srcOutMs = plan.source.durationMs, startMs = 0, endMs = plan.source.durationMs))
         }
-        val edited = videoItems.map { item -> editedItem(item, sourceUri, media, boost, spec.audioOnly) }
+        val edited = videoItems.map { item -> editedItem(context, plan, item, sourceUri, media, boost, spec.audioOnly) }
         val videoSeq = EditedMediaItemSequence.Builder(edited).experimentalSetForceAudioTrack(true).build()
         val sequences = mutableListOf(videoSeq)
 
         AudioBed.build(context, plan)?.let { bed ->
-            val bedItem = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(bed))).build()
+            val bedItem = EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(bed))).setDurationUs(probeDurationUs(context, Uri.fromFile(bed))).build()
             sequences += EditedMediaItemSequence.Builder(bedItem).build()
         }
 
@@ -140,7 +140,25 @@ object PlanRenderer {
         return out
     }
 
-    private fun editedItem(item: PlanItem, sourceUri: String, media: Map<String, String>, boost: Float, audioOnly: Boolean): EditedMediaItem {
+    private val durations = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    /** Full length of a media file in microseconds. CompositionPlayer needs it for every item. */
+    fun probeDurationUs(context: Context, uri: Uri): Long {
+        val key = if (uri.scheme == "file") "${uri}#${File(uri.path ?: "").lastModified()}" else uri.toString()
+        return durations.getOrPut(key) {
+            val r = android.media.MediaMetadataRetriever()
+            try {
+                if (uri.scheme == "file") r.setDataSource(uri.path) else r.setDataSource(context, uri)
+                (r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) * 1000
+            } catch (t: Throwable) {
+                0L
+            } finally {
+                runCatching { r.release() }
+            }
+        }
+    }
+
+    private fun editedItem(context: Context, plan: EditPlan, item: PlanItem, sourceUri: String, media: Map<String, String>, boost: Float, audioOnly: Boolean): EditedMediaItem {
         val uri = uriFor(item, sourceUri, media)
         val st = item.styleMap()
         val isImage = item.assetId?.startsWith("image:") == true
@@ -192,7 +210,15 @@ object PlanRenderer {
             }
         }
         return EditedMediaItem.Builder(mediaItem)
-            .apply { if (isImage) { setFrameRate(30); setDurationUs(durMs * 1000) } }
+            .apply {
+                if (isImage) { setFrameRate(30); setDurationUs(durMs * 1000) }
+                else {
+                    val isSource = item.assetId == null || item.assetId == "source"
+                    val us = probeDurationUs(context, uri).takeIf { it > 0 }
+                        ?: if (isSource) plan.source.durationMs * 1000 else 0L
+                    if (us > 0) setDurationUs(us)
+                }
+            }
             .setRemoveAudio(vol == 0f && !isImage && !audioOnly)
             .setRemoveVideo(audioOnly)
             .setEffects(Effects(audio, video))

@@ -107,7 +107,7 @@ class RuleBasedDirector : DirectorModel {
             }
             val rest = picked.drop(1).sortedBy { it.startMs }
             out["select_highlights"] = obj("hook" to hook.id, "clips" to (listOf(hook) + rest).map { it.id })
-            notes += "Opened on ${hook.id} (strongest moment) as the hook, then kept the story in order"
+            notes += "Opened on the strongest moment as the hook, then kept the story in order"
         }
 
         if ((fresh && (talky || style == "informative")) || want("trim_silence", "silence", "silent", "pause", "dead air", "boring part", "remove gaps")) {

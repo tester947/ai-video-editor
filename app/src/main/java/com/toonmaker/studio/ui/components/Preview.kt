@@ -100,8 +100,11 @@ fun PlanPlayer(
         if (composition == null) { controller.error = "Preview unavailable"; controller.loading = false; return@LaunchedEffect }
         val pos = player.currentPosition
         val wasPlaying = player.isPlaying || autoPlay
-        player.setComposition(composition)
-        player.prepare()
+        val ok = runCatching { player.setComposition(composition); player.prepare() }
+        if (ok.isFailure) {
+            android.util.Log.w("ToonMaker", "preview failed", ok.exceptionOrNull())
+            controller.error = "Preview unavailable"; controller.loading = false; return@LaunchedEffect
+        }
         val total = plan.durationMs
         controller.durationMs = total
         player.seekTo(pos.coerceIn(0, (total - 100).coerceAtLeast(0)))

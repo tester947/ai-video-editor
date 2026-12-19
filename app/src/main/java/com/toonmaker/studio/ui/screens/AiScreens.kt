@@ -56,11 +56,14 @@ val SUGGESTIONS = listOf(
     "Remove the music" to Icons.Filled.MusicOff, "Black and white" to Icons.Filled.Contrast,
 )
 
+/** Replaces internal clip ids (c03) with words people understand. */
+fun friendly(text: String): String = Regex("\\bc(\\d{2})\\b").replace(text) { "moment ${it.groupValues[1].toInt() + 1}" }
+
 /** Human description of one AI intent (plan screen, review screen). */
 fun describe(i: Intent): Pair<String, String> {
     val p = i.params
     return when (i.type) {
-        "select_highlights" -> "Keep the best moments" to "Opens on ${p.str("hook") ?: "the strongest clip"}, ${p.strList("clips").size} clips in story order"
+        "select_highlights" -> "Keep the best moments" to "Starts on the strongest moment, then keeps the story in order"
         "trim_silence" -> "Remove silent parts" to "Cuts pauses longer than ${p.long("min_silence_ms") ?: 450} ms"
         "smart_zoom" -> "Add zoom in / zoom out" to "${p.strList("clips").size} punch-in zooms at ${"%.2f".format(p.num("scale") ?: 1.15)}x on the ${p.str("anchor") ?: "center"}"
         "auto_captions" -> "Generate captions (auto)" to "${(p.str("style") ?: "bold_pop").replace('_', ' ')} style, ${p.str("position")?.replace('_', ' ') ?: "bottom"}, ${p.str("language") ?: "en"}${if (p.bool("highlight_keywords") == true) ", keywords highlighted" else ""}"
@@ -144,7 +147,7 @@ fun AnalyzingScreen() {
         val revise = studio.open.value?.plan?.intents?.isNotEmpty() == true
         val d = studio.runDirector(prompt, revise)
         if (d != null) {
-            studio.chat.value = studio.chat.value + ChatMessage(false, "${d.decision.understanding}. ${d.decision.notes}")
+            studio.chat.value = studio.chat.value + ChatMessage(false, friendly("${d.decision.understanding}. ${d.decision.notes}"))
             val mode = studio.settings.state.value.editMode
             if (mode == "automatic") { studio.applyDraft(); nav.navigate(R.AI_PREVIEW) { popUpTo(R.ANALYZE) { inclusive = true } } }
             else nav.navigate(R.PLAN) { popUpTo(R.ANALYZE) { inclusive = true } }
@@ -195,7 +198,7 @@ fun PlanScreen() {
                 Row(verticalAlignment = Alignment.CenterVertically) { AiBadge("Director"); Spacer(Modifier.width(8.dp)); Text(d.decision.style.replaceFirstChar { it.uppercase() }, color = Tm.Accent, fontWeight = FontWeight.Bold) }
                 Spacer(Modifier.height(8.dp))
                 Text(d.decision.understanding, color = Tm.Text, fontWeight = FontWeight.Bold)
-                Text(d.decision.notes, color = Tm.Muted, fontSize = 13.sp)
+                Text(friendly(d.decision.notes), color = Tm.Muted, fontSize = 13.sp)
                 Spacer(Modifier.height(8.dp))
                 Text("${fmtTime(d.report.durationMs)} • ${d.decision.output.aspect} • ${d.report.clipsUsed.size} clips • ${d.director}", color = Tm.Ai, fontSize = 12.sp)
             }
@@ -207,7 +210,7 @@ fun PlanScreen() {
                     Column(Modifier.weight(1f)) { Text(title, color = Tm.Text, fontWeight = FontWeight.SemiBold); Text(sub, color = Tm.Muted, fontSize = 12.sp) }
                 }
             }
-            if (d.report.warnings.isNotEmpty()) Hint("Notes: " + d.report.warnings.take(4).joinToString("; "))
+            if (d.report.warnings.isNotEmpty()) Hint(friendly("Notes: " + d.report.warnings.take(4).joinToString("; ")))
         }
     }
 }

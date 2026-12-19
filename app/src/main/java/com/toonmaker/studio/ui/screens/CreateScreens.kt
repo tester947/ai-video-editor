@@ -106,7 +106,8 @@ private fun queryMedia(ctx: android.content.Context, kind: Int): List<DeviceMedi
                 out += DeviceMedia(ContentUris.withAppendedId(collection, id), if (durCol != null) c.getLong(2) else 0L, c.getString(1) ?: "")
             }
         }
-    }
+    }.onFailure { android.util.Log.w("ToonMaker", "media query failed", it) }
+    android.util.Log.i("ToonMaker", "media query kind=$kind found=${out.size}")
     return out
 }
 
