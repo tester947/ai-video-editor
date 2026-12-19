@@ -7,6 +7,95 @@ Core loop: **Describe → Understand → Edit → Export**.
 
 Editing modes: **Automatic** (apply plan directly), **Guided** (review plan on screen 9 first), **Manual** (timeline only).
 
+## Screens (38)
+
+Screens 1–30 follow the complete UI mockup; 31–38 are added for a real release.
+
+| # | Screen | Flow | Phase |
+| --- | --- | --- | --- |
+| 1 | Splash | Start | 1 |
+| 2–4 | Onboarding (Edit with AI, Creative assets, Save time) | Start | 1 |
+| 5 | Login / sign up / offline | Start | 1 (offline), 9 |
+| 6 | Home dashboard | Start | 1 |
+| 7 | Project type (AI Auto Edit, Manual, Template, AI Short) | Create | 1, 4 |
+| 8 | Import video | Create | 1 |
+| 9 | Trim and cut | Create | 1 |
+| 10 | Aspect ratio | Create | 1 |
+| 11 | AI prompt (chat) | AI edit | 4 |
+| 12 | AI analysing | AI edit | 4, 5 |
+| 13 | AI editing plan | AI edit | 4 |
+| 14 | AI preview (before/after) | AI edit | 4 |
+| 15 | Main editor (timeline) | Editor | 1 |
+| 16 | Edit tools (trim, split, merge, crop, rotate, speed, reverse, freeze...) | Editor | 1 |
+| 17 | Zoom and motion | Editor | 3 |
+| 18 | Captions / subtitles | Editor | 2 |
+| 19 | Text and title | Editor | 2 |
+| 20 | Emojis and stickers | Editor | 2 |
+| 21 | Effects library | Library | 3 |
+| 22 | Filters and LUTs | Library | 3 |
+| 23 | Transitions | Library | 3 |
+| 24 | Sound effects | Library | 2 |
+| 25 | Background music | Library | 2 |
+| 26 | Voice tools (record, TTS, voice effects) | Library | 2, 8 |
+| 27 | AI tools (remove background/object, enhance, denoise, reframe) | Advanced | 7–8 |
+| 28 | Templates | Advanced | 6 |
+| 29 | Export settings | Finish | 1 |
+| 30 | Export complete / share | Finish | 1 |
+| 31 | Projects list | Added | 1 |
+| 32 | AI change review (keep / undo one chat edit) | Added | 4 |
+| 33 | Export progress (background + notification) | Added | 1 |
+| 34 | Settings | Added | 1 |
+| 35 | AI models (download / delete) | Added | 4 |
+| 36 | Asset packs | Added | 2 |
+| 37 | Profile | Added | 9 |
+| 38 | Help and tips | Added | 2 |
+
+## Design system
+
+Dark canvas, one vivid violet brand colour; colour is spent on actions and creative content.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| bg | #0E0B1A | Screen background |
+| surface | #1A1530 | Cards, sheets, tracks |
+| surface-raised | #251E42 | Selected cards, chips, inputs |
+| primary | #7C3AED | Buttons, selected tabs, sliders |
+| primary-gradient | #7C3AED → #C026D3 | Hero cards, main CTA, splash |
+| accent | #F472B6 | Badges, trending tags |
+| ai | #22D3EE | Marks anything the AI made or suggests |
+| success | #22C55E | Ticks, export complete |
+| warning / error | #F59E0B / #EF4444 | Storage, failures |
+| premium | #FACC15 | Crown icon only |
+| text / text-muted | #FFFFFF / #A8A3C1 | Text |
+
+- Timeline track colours: video violet, captions/text blue, stickers pink, SFX orange, music green, voice cyan.
+- Type: one open-licence family with Latin, Telugu and Devanagari (e.g. Noto Sans). 28/20/16/14/12 sp.
+- Shape: 16 dp card radius, 12 dp tiles/chips, pill buttons; 8 dp grid, 16 dp margins.
+- Motion: 150–250 ms; spring on primary button; shimmer placeholders; confetti on export complete; fades only when system animations are off.
+
+## UX and speed rules
+
+| Moment | Target (mid-range 6 GB phone) |
+| --- | --- |
+| Cold start to Home | < 2 s |
+| Tap to visible response | < 100 ms |
+| Screen transition | < 300 ms |
+| Import grid first thumbnails | < 500 ms |
+| Editor open to first preview frame | < 1 s |
+| Timeline scrub | 60 fps on proxy |
+| Rule-based chat command to preview | < 1 s |
+| LLM chat command to plan | progress at once, < 15 s |
+
+- One main action per screen, gradient button at the bottom.
+- Three taps to a first AI edit (AI Edit card → pick video → send prompt); smart defaults 9:16, 30 s.
+- Suggestion chips and example prompts instead of blank boxes.
+- Undo always visible; each AI change undoable on its own (screen 32).
+- AI-made timeline items carry the cyan sparkle and show why they were added.
+- Analysis and export never block the UI.
+- UI strings in English, Telugu and Hindi from day one.
+- Proxy files, thumbnail/waveform cache, Baseline Profiles, models off the main thread.
+- 48 dp touch targets, 4.5:1 contrast, system font scaling tested at 130%, labelled icons, one-handed reach.
+
 ## Architecture
 
 ```
