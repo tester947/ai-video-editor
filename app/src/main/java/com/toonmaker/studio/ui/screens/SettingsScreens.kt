@@ -60,7 +60,7 @@ fun SettingsScreen() {
             }
             MenuRow(Icons.Filled.Replay, "Show onboarding again") { studio.settings.update { it.copy(onboarded = false) }; Toast.makeText(ctx, "Shown on next launch", Toast.LENGTH_SHORT).show() }
             SectionTitle("About")
-            Hint("ToonMaker AI Studio 0.1.0 • free and open source. Built with Jetpack Compose, Media3, Room and Coil (Apache-2.0). All music and sound effects are generated on the device.")
+            Hint("ToonMaker AI Studio ${com.toonmaker.studio.BuildConfig.VERSION_NAME} • free and open source. Built with Jetpack Compose, Media3, Room and Coil (Apache-2.0). All music and sound effects are generated on the device.")
         }
     }
 }
@@ -75,14 +75,15 @@ fun AiModelsScreen() {
     Screen("AI Models", onBack = { nav.popBackStack() }) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Hint("All AI runs on your phone with free, open-source models. Nothing is uploaded.")
-            ModelRow("AI Director (rule-based)", "Built in • active now", "Reads your prompt and the video analysis and writes the edit plan.", installed = true)
-            ModelRow("AI Director LLM (Qwen3.5-2B, Apache-2.0)", "~1.3 GB • optional", "Smarter creative decisions. Plugs into the same edit-plan contract; download arrives once the fine-tuned model is published.", installed = false)
+            Text("AI Director (Qwen3.5-0.8B + ToonMaker director, Apache-2.0)", color = Tm.Text, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, top = 10.dp))
+            DirectorModelCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), showDelete = true)
+            ModelRow("Backup director (rule-based)", "Built in • always available", "Used when the AI model isn't downloaded, or if it ever fails, so you always get an edit.", installed = true)
             ModelRow("Scene & highlight detection", "Built in", "Finds cuts, motion, loud moments and the best parts.", installed = true)
             ModelRow("Face detection", "Built in (Android)", "Keeps faces in frame for zooms and reframing.", installed = true)
             ModelRow("Silence detection", "Built in", "Finds pauses to cut.", installed = true)
             Text("Speech to text (Whisper base.en, MIT)", color = Tm.Text, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, top = 10.dp))
             SpeechModelCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), showDelete = true)
-            ModelRow("Background removal (MediaPipe, Apache-2.0)", "~10 MB • optional", "AI cutout. Coming as a free download.", installed = false)
+            ModelRow("Background removal (MediaPipe, Apache-2.0)", "Built in", "Finds the person in each frame and swaps the background.", installed = true)
             Hint("Director in use: ${studio.director.name}")
         }
     }

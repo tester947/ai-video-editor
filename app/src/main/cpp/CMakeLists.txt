@@ -23,6 +23,8 @@ add_subdirectory(${WHISPER_DIR} whisper EXCLUDE_FROM_ALL)
 
 add_library(toonmaker_whisper SHARED whisper_jni.cpp)
 target_link_libraries(toonmaker_whisper whisper log android)
+# Keep the statically linked ggml private so it never clashes with llama.cpp's ggml in the same process.
+target_link_options(toonmaker_whisper PRIVATE "-Wl,--exclude-libs,ALL")
 if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_options(toonmaker_whisper PRIVATE -O3)
 endif()

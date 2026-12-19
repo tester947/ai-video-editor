@@ -19,14 +19,14 @@ Kotlin, Jetpack Compose (Material 3), Media3 Transformer / CompositionPlayer, Ro
 
 How it fits together: every edit, AI or manual, changes the Edit Plan JSON. `PlanRenderer` turns the plan into a Media3 `Composition`; the same composition plays in the editor (`CompositionPlayer`) and renders on export (`Transformer`), so the preview always matches the file.
 
-The AI director: `RuleBasedDirector` (built in, offline) reads the prompt and the Analysis Index and writes a Director Decision; `PlanCompiler` (a port of `ai/director/director/compiler.py`) turns it into the Edit Plan. The on-device LLM director from `ai/director/` plugs in behind the same `DirectorModel` interface via `FallbackDirector`. `GoldenVectorsTest` checks the Kotlin clip builder and compiler against the Python reference's golden vectors.
+The AI director: `RuleBasedDirector` (built in, offline) reads the prompt and the Analysis Index and writes a Director Decision; `PlanCompiler` (a port of `ai/director/director/compiler.py`) turns it into the Edit Plan. `LlmDirector` runs the fine-tuned director model from `ai/director/` on the phone and is tried first by `FallbackDirector` once the model is downloaded; any failure falls back to the rule-based director. `GoldenVectorsTest` and `DirectorPromptTest` check the Kotlin clip builder, compiler, prompt builder and guards against the Python reference's golden vectors.
 
 ### Build
 
 Needs JDK 17+, the Android SDK (platform 36), NDK 28.2 and CMake 3.22 (Android Studio installs them on first build).
 
 ```
-git submodule update --init         # whisper.cpp for auto captions
+git submodule update --init         # whisper.cpp (captions) and llama.cpp (AI director)
 ./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:assembleRelease      # minified, signed with the debug key for testing
 ./gradlew :app:testDebugUnitTest    # golden-vector tests
@@ -37,6 +37,12 @@ Or open the folder in Android Studio and press Run.
 ### Auto captions
 
 English speech-to-text runs on the phone with [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), built from the `third_party/whisper.cpp` submodule through `app/src/main/cpp`. The app downloads the `ggml-base.en-q5_1.bin` model (57 MB, checked by SHA-256) once from Hugging Face when the user taps Download in Captions → Auto or Settings → AI Models.
+
+### AI director model
+
+The director is Qwen3.5-0.8B (Apache-2.0, Q4_K_M GGUF from Hugging Face, pinned revision) plus the ToonMaker director LoRA trained in `ai/director/` (21 MB, in this repo). Settings → AI Models (or the card on the AI chat screen) downloads both once, about 530 MB, checked by SHA-256. It runs through [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT, `third_party/llama.cpp` submodule), built by the `llm/` module with CPU variants picked at run time for the phone's processor. It follows `ai/director/INTERFACE.md`: prompt (`DirectorPrompt`), grammar-constrained greedy decoding, schema check (`SchemaValidator`), guards (`Guards`), then `PlanCompiler`. 64-bit phones only; 32-bit phones use the rule-based director.
+
+To run the real model in a JVM test on the build machine: build `llm/src/main/cpp/llama_jni.cpp` for the host, then `TM_LLM_LIB=<dir with libtoonmaker_llm.so> TM_LLM_MODELS=<dir with the two GGUFs> ./gradlew :app:testDebugUnitTest --tests '*LlmDirectorHostTest*'`.
 
 ### Google sign-in and Drive backup
 
@@ -50,8 +56,4 @@ No client ID goes in the code: Google Play services matches the package name and
 
 ### Not in this version yet
 
-- Background/object removal, noise reduction: need optional model downloads.
-- Reverse and stabilise.
-- Sign-in and cloud sync (the app is offline-first; the Google/Email buttons explain this and continue offline).
-- Screen recording (the Home tile is a photo slideshow instead).
 - Telugu and Hindi UI strings (captions and text-to-speech already support them).

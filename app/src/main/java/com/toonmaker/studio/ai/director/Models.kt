@@ -100,6 +100,8 @@ data class DirectorRequest(
     val prompt: String,
     val analysis: AnalysisIndex,
     val currentPlan: EditPlan? = null,
+    /** The last decision behind [currentPlan], sent to the model on chat revisions (INTERFACE.md step 8). */
+    val currentDecision: DirectorDecision? = null,
     /** Defaults the user picked in the UI (aspect screen, template), used when the prompt is silent. */
     val preferredAspect: String? = null,
     val preferredDurationMs: Long? = null,

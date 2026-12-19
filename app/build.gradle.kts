@@ -14,8 +14,8 @@ android {
         applicationId = "com.toonmaker.studio"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild { cmake { arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release") } }
     }
@@ -36,7 +36,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
         // Compress native libraries in the APK: much smaller download for side-loading.
@@ -51,7 +51,11 @@ android {
             isUniversalApk = true
         }
     }
-    testOptions { unitTests.isReturnDefaultValues = true }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        // Optional host test of the real AI director model: TM_LLM_LIB=<dir with libtoonmaker_llm.so> TM_LLM_MODELS=<dir with the GGUFs>
+        unitTests.all { t -> System.getenv("TM_LLM_LIB")?.let { t.systemProperty("java.library.path", it); t.environment("TM_LLM_MODELS", System.getenv("TM_LLM_MODELS") ?: "") } }
+    }
 }
 
 kotlin {
@@ -63,6 +67,7 @@ ksp {
 }
 
 dependencies {
+    implementation(project(":llm"))
     val composeBom = platform("androidx.compose:compose-bom:2025.10.01")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")

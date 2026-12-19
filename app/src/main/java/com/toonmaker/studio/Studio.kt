@@ -71,7 +71,11 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
     val projects = db.projects().observeAll()
     val favorites = db.projects().observeFavorites()
     val exporter = Exporter(context)
-    val director = FallbackDirector(primary = null)
+    val directorModel = com.toonmaker.studio.ai.director.DirectorModelStore(context)
+    val llmDirector = com.toonmaker.studio.ai.director.LlmDirector(context, directorModel)
+    val director = FallbackDirector(primary = llmDirector)
+    /** Last AI decision applied per project, sent back to the model for chat revisions. */
+    private val lastDecisions = mutableMapOf<String, DirectorDecision>()
     val speech = com.toonmaker.studio.engine.speech.SpeechModel(context)
     /** Progress of speech-to-text: null when idle, else 0..1 and a label. */
     val listenProgress = MutableStateFlow<Pair<Float, String>?>(null)
@@ -412,11 +416,17 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         val s = settings.state.value
         return try {
             val analysis = ensureAnalysis() ?: return null
-            aiProgress.value = 0.85f to "Directing the edit"
+            aiProgress.value = 0.6f to "Directing the edit"
             updateSteps("Directing the edit")
+            val revisePlan = if (revise) cur.plan.takeIf { it.intents.isNotEmpty() } else null
+            llmDirector.progress = { p -> aiProgress.value = (0.6f + 0.25f * p) to "AI director is deciding" }
             val request = DirectorRequest(
                 prompt = prompt, analysis = analysis,
-                currentPlan = if (revise) cur.plan.takeIf { it.intents.isNotEmpty() } else null,
+                currentPlan = revisePlan,
+                currentDecision = revisePlan?.let { pl -> lastDecisions[cur.entity.id] ?: DirectorDecision(
+                    understanding = "Current edit", style = "energetic",
+                    output = com.toonmaker.studio.ai.director.DecisionOutput(pl.output.aspect, pl.output.targetDurationMs ?: 30_000, pl.output.preset ?: "custom"),
+                    intents = pl.intents, notes = "") },
                 preferredAspect = pendingAspect ?: cur.plan.output.aspect,
                 preferredDurationMs = s.defaultDurationSec * 1000L,
                 template = pendingTemplate,
@@ -462,6 +472,7 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
 
     fun applyDraft() {
         val d = _draft.value ?: return
+        _open.value?.entity?.id?.let { lastDecisions[it] = d.decision }
         edit("AI edit: ${d.prompt.take(40)}") { d.plan }
         _draft.value = null
     }

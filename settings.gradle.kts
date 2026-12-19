@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "ToonMakerAIStudio"
-include(":app")
+include(":app", ":llm")
