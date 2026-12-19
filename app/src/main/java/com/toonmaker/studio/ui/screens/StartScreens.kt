@@ -132,8 +132,12 @@ fun OnboardingScreen() {
 fun LoginScreen() {
     val nav = LocalNav.current
     val studio = LocalStudio.current
-    var info by remember { mutableStateOf<String?>(null) }
     fun go() { studio.settings.update { it.copy(onboarded = true) }; nav.goHome() }
+    val signIn = rememberGoogleSignIn { token ->
+        studio.account.profile.value?.name?.takeIf { it.isNotBlank() }?.let { n -> studio.settings.update { it.copy(userName = n.substringBefore(' ')) } }
+        studio.restoreFromDrive(token)
+        go(); nav.navigate(R.BACKUP)
+    }
     Column(Modifier.fillMaxSize().background(Tm.Bg).systemBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(40.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -141,22 +145,13 @@ fun LoginScreen() {
             Text("ToonMaker\nAI Studio", color = Tm.Text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 26.sp)
         }
         Spacer(Modifier.height(48.dp))
-        LoginButton("Continue with Google", Icons.Filled.AccountCircle) { info = "Google" }
-        LoginButton("Continue with Email", Icons.Filled.Email) { info = "Email" }
+        LoginButton("Continue with Google", Icons.Filled.AccountCircle, sub = "Back up projects to your own Google Drive") { signIn() }
         Row(Modifier.padding(vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f).height(1.dp).background(Tm.Line)); Text("  OR  ", color = Tm.Muted); Box(Modifier.weight(1f).height(1.dp).background(Tm.Line))
         }
         LoginButton("Offline Mode", Icons.Filled.CloudOff, sub = "Use without internet", highlight = true) { go() }
         Spacer(Modifier.weight(1f))
-        Text("Your videos never leave your phone. By continuing, you agree to the Terms & Privacy Policy.", color = Tm.Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
-    }
-    info?.let { which ->
-        AlertDialog(
-            onDismissRequest = { info = null },
-            confirmButton = { TextButton(onClick = { info = null; go() }) { Text("Continue offline") } },
-            title = { Text("$which sign-in") },
-            text = { Text("ToonMaker works fully on your phone with no account. Sign-in will arrive with optional cloud sync of projects. Everything else, including AI editing, works now.") },
-        )
+        Text("Editing happens on your phone. With Google sign-in, only your backups go to your own Drive.", color = Tm.Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
     }
 }
 

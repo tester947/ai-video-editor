@@ -211,6 +211,67 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         }
     }
 
+    // ------------------------------------------------------------------ Google Drive backup
+    val account = com.toonmaker.studio.engine.cloud.GoogleAccount(context)
+    private val drive = com.toonmaker.studio.engine.cloud.DriveBackup(context)
+    private val cloudPrefs = context.getSharedPreferences("cloud", Context.MODE_PRIVATE)
+    data class CloudPrefs(val autoBackup: Boolean, val includeVideos: Boolean, val lastBackup: Long)
+    val cloud = MutableStateFlow(CloudPrefs(cloudPrefs.getBoolean("auto", true), cloudPrefs.getBoolean("videos", false), cloudPrefs.getLong("last", 0)))
+    /** null when idle; else progress 0..1 and a label, or a finished message. */
+    data class CloudJob(val progress: Float, val label: String, val done: Boolean = false, val error: String? = null)
+    val cloudJob = MutableStateFlow<CloudJob?>(null)
+    private var autoBackupJob: Job? = null
+
+    fun setCloudPrefs(auto: Boolean = cloud.value.autoBackup, videos: Boolean = cloud.value.includeVideos) {
+        cloudPrefs.edit().putBoolean("auto", auto).putBoolean("videos", videos).apply()
+        cloud.value = cloud.value.copy(autoBackup = auto, includeVideos = videos)
+    }
+
+    /** Backs up all projects (or only [onlyId]). Silent runs never show errors. */
+    fun backupNow(token: String? = null, onlyId: String? = null, silent: Boolean = false) = scope.launch {
+        if (account.profile.value == null) return@launch
+        if (!silent) cloudJob.value = CloudJob(0f, "Connecting to Google")
+        try {
+            val t = token ?: account.silentToken() ?: throw IllegalStateException("Sign in with Google again to back up")
+            saveNow()
+            val all = withContext(Dispatchers.IO) { db.projects().all() }.filter { onlyId == null || it.id == onlyId }
+            val r = drive.backup(t, all, cloud.value.includeVideos) { p, l -> if (!silent) cloudJob.value = CloudJob(p, l) }
+            val now = System.currentTimeMillis()
+            cloudPrefs.edit().putLong("last", now).apply()
+            cloud.value = cloud.value.copy(lastBackup = now)
+            if (!silent) cloudJob.value = CloudJob(1f, "Backed up ${r.projects} project${if (r.projects == 1) "" else "s"}" +
+                (if (r.videos > 0) " and ${r.videos} video${if (r.videos == 1) "" else "s"}" else ""), done = true)
+        } catch (t: Throwable) {
+            android.util.Log.w("ToonMaker", "backup failed", t)
+            if (!silent) cloudJob.value = CloudJob(0f, "", error = t.message ?: "Backup failed")
+        }
+    }
+
+    /** Restores projects from Drive; keeps whichever copy of a project was changed last. */
+    fun restoreFromDrive(token: String? = null) = scope.launch {
+        cloudJob.value = CloudJob(0f, "Connecting to Google")
+        try {
+            val t = token ?: account.silentToken() ?: throw IllegalStateException("Sign in with Google again to restore")
+            val got = drive.restore(t) { p, l -> cloudJob.value = CloudJob(p, l) }
+            var n = 0
+            withContext(Dispatchers.IO) {
+                for (p in got) {
+                    val local = db.projects().get(p.id)
+                    if (local == null || local.updatedAt < p.updatedAt) { db.projects().upsert(p); n++ }
+                }
+            }
+            cloudJob.value = CloudJob(1f, if (n == 0) "Everything is already up to date" else "Restored $n project${if (n == 1) "" else "s"}", done = true)
+        } catch (t: Throwable) {
+            cloudJob.value = CloudJob(0f, "", error = t.message ?: "Restore failed")
+        }
+    }
+
+    private fun scheduleAutoBackup(projectId: String) {
+        if (account.profile.value == null || !cloud.value.autoBackup) return
+        autoBackupJob?.cancel()
+        autoBackupJob = scope.launch { delay(60_000); backupNow(onlyId = projectId, silent = true) }
+    }
+
     // ------------------------------------------------------------------ clip tools
     data class ClipJob(val title: String, val itemId: String, val progress: Float = 0f, val label: String = "Starting",
                        val error: String? = null, val done: Boolean = false)
@@ -273,6 +334,7 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         saveJob = scope.launch {
             delay(400)
             saveNow()
+            _open.value?.entity?.id?.let { scheduleAutoBackup(it) }
         }
     }
 

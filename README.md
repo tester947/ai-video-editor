@@ -38,6 +38,16 @@ Or open the folder in Android Studio and press Run.
 
 English speech-to-text runs on the phone with [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), built from the `third_party/whisper.cpp` submodule through `app/src/main/cpp`. The app downloads the `ggml-base.en-q5_1.bin` model (57 MB, checked by SHA-256) once from Hugging Face when the user taps Download in Captions → Auto or Settings → AI Models.
 
+### Google sign-in and Drive backup
+
+Projects back up to a private app-data folder in the user's own Google Drive (scope `drive.appdata`). Only project data by default, with an option to include video files. There is no server. Google sign-in needs a free one-time setup in [Google Cloud Console](https://console.cloud.google.com/):
+
+1. Create a project, then enable the **Google Drive API**.
+2. Under **OAuth consent screen**, choose External, fill in the app name, and add your Google account as a test user.
+3. Under **Credentials**, create an **OAuth client ID** of type **Android**, with package `com.toonmaker.studio` and the SHA-1 of the key that signs the APK (`keytool -list -v -keystore <keystore>`).
+
+No client ID goes in the code: Google Play services matches the package name and signing key.
+
 ### Not in this version yet
 
 - Background/object removal, noise reduction: need optional model downloads.

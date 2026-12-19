@@ -290,6 +290,8 @@ fun ProfileScreen() {
             Stat("Exports", projects.count { it.lastExportUri != null }.toString(), Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))
+        val account by studio.account.profile.collectAsState()
+        MenuRow(Icons.Filled.CloudUpload, "Google Drive backup", account?.email ?: "Not signed in") { nav.navigate(R.BACKUP) }
         MenuRow(Icons.Filled.Settings, "Settings") { nav.navigate(R.SETTINGS) }
         MenuRow(Icons.Filled.Memory, "AI models") { nav.navigate(R.MODELS) }
         MenuRow(Icons.Filled.Layers, "Asset packs") { nav.navigate(R.ASSETS) }

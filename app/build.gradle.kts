@@ -96,7 +96,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("com.google.mediapipe:tasks-vision:1.5.0")
+    implementation("com.google.android.gms:play-services-auth:21.6.0")
     implementation("io.coil-kt:coil-video:2.7.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517") // real org.json for JVM tests
 }
