@@ -33,6 +33,12 @@ How you direct:
 - Use only clip ids from the list. Each intent type at most once. Keep "notes" to 1-3 short sentences that tell the user what you did and why, like a director talking to a client."""
 
 
+# The fine-tuned model has the craft rules in its weights, so on device it gets
+# this short system prompt (saves ~600 tokens of prefill per request).
+SYSTEM_PROMPT_TUNED = ("You are Director, the AI film editor in a mobile video app. Make every creative decision yourself "
+                       "like a professional director and answer with one Director Decision JSON object only.")
+
+
 def _fmt_s(ms: int) -> str:
     return f"{ms / 1000:.1f}"
 
@@ -53,7 +59,7 @@ def _orientation(w: int, h: int) -> str:
     return "portrait" if r < 0.9 else "square" if r < 1.1 else "landscape"
 
 
-def clip_line(c: Clip, max_words: int = 14) -> str:
+def clip_line(c: Clip, max_words: int = 10) -> str:
     parts = [c.id, _fmt_s(c.start_ms), f"{c.dur_ms / 1000:.1f}s", c.kind, f"{c.score:.2f}".lstrip("0")]
     if c.faces:
         parts.append(f"f{c.faces}")
@@ -99,11 +105,18 @@ def format_request(user_prompt: str, analysis: dict, current: dict | None = None
     return "\n".join(lines)
 
 
-def build_messages(user_prompt: str, analysis: dict, current: dict | None = None) -> list[dict]:
-    return [{"role": "system", "content": SYSTEM_PROMPT},
+def build_messages(user_prompt: str, analysis: dict, current: dict | None = None, tuned: bool = True) -> list[dict]:
+    return [{"role": "system", "content": SYSTEM_PROMPT_TUNED if tuned else SYSTEM_PROMPT},
             {"role": "user", "content": format_request(user_prompt, analysis, current)}]
 
 
 def dump_decision(decision: dict) -> str:
     """Canonical compact serialisation used as the training target."""
     return json.dumps(decision, ensure_ascii=False, separators=(",", ":"))
+
+
+def chatml_prompt(messages: list[dict]) -> str:
+    """Raw prompt text for llama.cpp, identical to Qwen3.5's chat template with thinking disabled.
+    Use this when calling llama.cpp's completion API directly (e.g. through JNI)."""
+    out = "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages)
+    return out + "<|im_start|>assistant\n<think>\n\n</think>\n\n"

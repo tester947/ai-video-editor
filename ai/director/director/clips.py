@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-MAX_CLIPS = 40          # hard cap on candidate clips shown to the model
-MIN_CLIP_MS = 1200      # shorter pieces are merged into a neighbour
+MAX_CLIPS = 30          # hard cap on candidate clips shown to the model
+MIN_CLIP_MS = 1500      # shorter pieces are merged into a neighbour
 MAX_SPEECH_CLIP_MS = 9000
 MAX_VISUAL_CLIP_MS = 4000
 
@@ -49,6 +49,44 @@ def _mean_score(highlights: list[dict], s: int, e: int) -> float:
     return round(tot / w, 2) if w else 0.0
 
 
+class _Scorer:
+    """Mean highlight score over any range in O(log n) using prefix sums."""
+
+    def __init__(self, highlights: list[dict]):
+        hs = sorted(highlights, key=lambda h: h["start_ms"])
+        self.starts = [h["start_ms"] for h in hs]
+        self.hs = hs
+        self.pre_w = [0]
+        self.pre_s = [0.0]
+        for h in hs:
+            L = h["end_ms"] - h["start_ms"]
+            self.pre_w.append(self.pre_w[-1] + L)
+            self.pre_s.append(self.pre_s[-1] + h["score"] * L)
+
+    def mean(self, s: int, e: int) -> float:
+        import bisect
+        hs = self.hs
+        if not hs:
+            return 0.0
+        i = max(0, bisect.bisect_right(self.starts, s) - 1)
+        j = bisect.bisect_left(self.starts, e)
+        tot = 0.0
+        w = 0
+        if j - i <= 2:
+            for h in hs[i:j]:
+                o = _overlap(s, e, h["start_ms"], h["end_ms"])
+                tot += h["score"] * o
+                w += o
+        else:
+            for h in (hs[i], hs[j - 1]):
+                o = _overlap(s, e, h["start_ms"], h["end_ms"])
+                tot += h["score"] * o
+                w += o
+            tot += self.pre_s[j - 1] - self.pre_s[i + 1]
+            w += self.pre_w[j - 1] - self.pre_w[i + 1]
+        return round(tot / w, 2) if w else 0.0
+
+
 def _split_visual(s: int, e: int, cuts: list[int]) -> list[tuple[int, int]]:
     """Split a non-speech range at scene cuts, then into <= MAX_VISUAL_CLIP_MS pieces."""
     points = [s] + [c for c in cuts if s < c < e] + [e]
@@ -72,7 +110,7 @@ def build_clips(analysis: dict) -> list[Clip]:
     cur: list[dict] = []
     for seg in transcript:
         if cur and (seg["end_ms"] - cur[0]["start_ms"] > MAX_SPEECH_CLIP_MS
-                    or seg["start_ms"] - cur[-1]["end_ms"] > 700):
+                    or seg["start_ms"] - cur[-1]["end_ms"] > 1200):
             ranges.append((cur[0]["start_ms"], cur[-1]["end_ms"], "talk"))
             cur = []
         cur.append(seg)
@@ -95,8 +133,7 @@ def build_clips(analysis: dict) -> list[Clip]:
     # 3. merge tiny pieces into the previous one (or next if first)
     merged: list[list] = []
     for s, e, k in full:
-        if merged and (e - s < MIN_CLIP_MS or merged[-1][1] - merged[-1][0] < MIN_CLIP_MS) and \
-                (merged[-1][2] == k or e - s < MIN_CLIP_MS // 2):
+        if merged and (e - s < MIN_CLIP_MS or merged[-1][1] - merged[-1][0] < MIN_CLIP_MS):
             merged[-1][1] = e
             if k == "talk":
                 merged[-1][2] = "talk"
@@ -104,8 +141,10 @@ def build_clips(analysis: dict) -> list[Clip]:
             merged.append([s, e, k])
 
     # 4. enforce the cap by merging the adjacent pair with the lowest combined score
+    scorer = _Scorer(analysis["highlights"])
+
     def score(r):
-        return _mean_score(analysis["highlights"], r[0], r[1])
+        return scorer.mean(r[0], r[1])
 
     while len(merged) > MAX_CLIPS:
         best_i, best_v = 0, 9e9
@@ -141,7 +180,7 @@ def build_clips(analysis: dict) -> list[Clip]:
             else:
                 k = "broll"
         clips.append(Clip(id=f"c{i:02d}", start_ms=s, end_ms=e, kind=k,
-                          score=_mean_score(analysis["highlights"], s, e), motion=motion,
+                          score=scorer.mean(s, e), motion=motion,
                           faces=faces, events=evs, text=text, speakers=speakers))
     return clips
 
