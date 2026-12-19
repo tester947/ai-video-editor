@@ -71,7 +71,14 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
     val projects = db.projects().observeAll()
     val favorites = db.projects().observeFavorites()
     val exporter = Exporter(context)
-    val director = FallbackDirector(primary = null)
+    val directorModel = com.toonmaker.studio.ai.director.DirectorModelStore(context)
+    val llmDirector = com.toonmaker.studio.ai.director.LlmDirector(context, directorModel)
+    val director = FallbackDirector(primary = llmDirector)
+    /** Last AI decision applied per project, sent back to the model for chat revisions. */
+    private val lastDecisions = mutableMapOf<String, DirectorDecision>()
+    val speech = com.toonmaker.studio.engine.speech.SpeechModel(context)
+    /** Progress of speech-to-text: null when idle, else 0..1 and a label. */
+    val listenProgress = MutableStateFlow<Pair<Float, String>?>(null)
 
     private val _open = MutableStateFlow<OpenProject?>(null)
     val open: StateFlow<OpenProject?> = _open
@@ -208,6 +215,110 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         }
     }
 
+    // ------------------------------------------------------------------ Google Drive backup
+    val account = com.toonmaker.studio.engine.cloud.GoogleAccount(context)
+    private val drive = com.toonmaker.studio.engine.cloud.DriveBackup(context)
+    private val cloudPrefs = context.getSharedPreferences("cloud", Context.MODE_PRIVATE)
+    data class CloudPrefs(val autoBackup: Boolean, val includeVideos: Boolean, val lastBackup: Long)
+    val cloud = MutableStateFlow(CloudPrefs(cloudPrefs.getBoolean("auto", true), cloudPrefs.getBoolean("videos", false), cloudPrefs.getLong("last", 0)))
+    /** null when idle; else progress 0..1 and a label, or a finished message. */
+    data class CloudJob(val progress: Float, val label: String, val done: Boolean = false, val error: String? = null)
+    val cloudJob = MutableStateFlow<CloudJob?>(null)
+    private var autoBackupJob: Job? = null
+
+    fun setCloudPrefs(auto: Boolean = cloud.value.autoBackup, videos: Boolean = cloud.value.includeVideos) {
+        cloudPrefs.edit().putBoolean("auto", auto).putBoolean("videos", videos).apply()
+        cloud.value = cloud.value.copy(autoBackup = auto, includeVideos = videos)
+    }
+
+    /** Backs up all projects (or only [onlyId]). Silent runs never show errors. */
+    fun backupNow(token: String? = null, onlyId: String? = null, silent: Boolean = false) = scope.launch {
+        if (account.profile.value == null) return@launch
+        if (!silent) cloudJob.value = CloudJob(0f, "Connecting to Google")
+        try {
+            val t = token ?: account.silentToken() ?: throw IllegalStateException("Sign in with Google again to back up")
+            saveNow()
+            val all = withContext(Dispatchers.IO) { db.projects().all() }.filter { onlyId == null || it.id == onlyId }
+            val r = drive.backup(t, all, cloud.value.includeVideos) { p, l -> if (!silent) cloudJob.value = CloudJob(p, l) }
+            val now = System.currentTimeMillis()
+            cloudPrefs.edit().putLong("last", now).apply()
+            cloud.value = cloud.value.copy(lastBackup = now)
+            if (!silent) cloudJob.value = CloudJob(1f, "Backed up ${r.projects} project${if (r.projects == 1) "" else "s"}" +
+                (if (r.videos > 0) " and ${r.videos} video${if (r.videos == 1) "" else "s"}" else ""), done = true)
+        } catch (t: Throwable) {
+            android.util.Log.w("ToonMaker", "backup failed", t)
+            if (!silent) cloudJob.value = CloudJob(0f, "", error = t.message ?: "Backup failed")
+        }
+    }
+
+    /** Restores projects from Drive; keeps whichever copy of a project was changed last. */
+    fun restoreFromDrive(token: String? = null) = scope.launch {
+        cloudJob.value = CloudJob(0f, "Connecting to Google")
+        try {
+            val t = token ?: account.silentToken() ?: throw IllegalStateException("Sign in with Google again to restore")
+            val got = drive.restore(t) { p, l -> cloudJob.value = CloudJob(p, l) }
+            var n = 0
+            withContext(Dispatchers.IO) {
+                for (p in got) {
+                    val local = db.projects().get(p.id)
+                    if (local == null || local.updatedAt < p.updatedAt) { db.projects().upsert(p); n++ }
+                }
+            }
+            cloudJob.value = CloudJob(1f, if (n == 0) "Everything is already up to date" else "Restored $n project${if (n == 1) "" else "s"}", done = true)
+        } catch (t: Throwable) {
+            cloudJob.value = CloudJob(0f, "", error = t.message ?: "Restore failed")
+        }
+    }
+
+    private fun scheduleAutoBackup(projectId: String) {
+        if (account.profile.value == null || !cloud.value.autoBackup) return
+        autoBackupJob?.cancel()
+        autoBackupJob = scope.launch { delay(60_000); backupNow(onlyId = projectId, silent = true) }
+    }
+
+    // ------------------------------------------------------------------ clip tools
+    data class ClipJob(val title: String, val itemId: String, val progress: Float = 0f, val label: String = "Starting",
+                       val error: String? = null, val done: Boolean = false)
+    val clipJob = MutableStateFlow<ClipJob?>(null)
+    private var clipJobHandle: Job? = null
+
+    /** Runs a frame/audio tool on one video clip and swaps the clip for the processed file. */
+    fun runClipTool(itemId: String, tool: com.toonmaker.studio.engine.process.ClipTool) {
+        val cur = _open.value ?: return
+        val item = cur.plan.videoItems.firstOrNull { it.id == itemId } ?: return
+        if (item.assetId?.startsWith("image:") == true) { clipJob.value = ClipJob(tool.title, itemId, error = "This works on video clips, not photos."); return }
+        clipJobHandle?.cancel()
+        clipJob.value = ClipJob(tool.title, itemId)
+        clipJobHandle = scope.launch {
+            try {
+                val uri = com.toonmaker.studio.engine.render.PlanRenderer.uriFor(item, cur.entity.sourceUri, cur.media)
+                val end = if (item.srcOut > item.srcIn) item.srcOut else withContext(Dispatchers.IO) { VideoAnalyzer.info(context, uri).durationMs }
+                val out = com.toonmaker.studio.engine.process.ClipTools.run(context, tool, uri, item.srcIn, end, File(context.filesDir, "media")) { p, l ->
+                    clipJob.value = clipJob.value?.copy(progress = p, label = l)
+                }
+                val dur = withContext(Dispatchers.IO) { com.toonmaker.studio.engine.render.PlanRenderer.probeDurationUs(context, Uri.fromFile(out)) / 1000 }
+                val now = _open.value ?: return@launch
+                val key = "fx" + System.currentTimeMillis()
+                _open.value = now.copy(media = now.media + (key to Uri.fromFile(out).toString()))
+                edit(tool.title) { p ->
+                    PlanOps.updateItem(p, com.toonmaker.studio.core.plan.TrackKind.VIDEO, itemId) {
+                        it.copy(assetId = "media:$key", srcInMs = 0, srcOutMs = if (dur > 0) dur else end - item.srcIn)
+                    }
+                }
+                clipJob.value = clipJob.value?.copy(progress = 1f, label = "Done", done = true)
+            } catch (c: kotlinx.coroutines.CancellationException) {
+                clipJob.value = null
+                throw c
+            } catch (t: Throwable) {
+                android.util.Log.w("ToonMaker", "clip tool failed", t)
+                clipJob.value = clipJob.value?.copy(error = t.message ?: "Something went wrong")
+            }
+        }
+    }
+
+    fun cancelClipTool() { clipJobHandle?.cancel(); clipJob.value = null }
+    fun clearClipJob() { if (clipJob.value?.let { it.done || it.error != null } == true) clipJob.value = null }
+
     fun undo() {
         val cur = _open.value ?: return
         val (p, l) = history.undo(cur.plan) ?: return
@@ -227,6 +338,7 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         saveJob = scope.launch {
             delay(400)
             saveNow()
+            _open.value?.entity?.id?.let { scheduleAutoBackup(it) }
         }
     }
 
@@ -261,6 +373,34 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         return idx
     }
 
+    /**
+     * Transcribes the project's video once (English, on-device Whisper) and caches the result in
+     * the analysis. Returns the phrases, or throws [Transcriber.Unavailable] with a friendly reason.
+     */
+    suspend fun ensureTranscript(onProgress: (Float, String) -> Unit = { _, _ -> }): List<com.toonmaker.studio.ai.director.TranscriptSegment> {
+        val analysis = ensureAnalysis() ?: return emptyList()
+        if (analysis.transcript.isNotEmpty()) return analysis.transcript
+        val cur = _open.value ?: return emptyList()
+        val T = com.toonmaker.studio.engine.speech.Transcriber
+        listenProgress.value = 0f to "Reading audio"
+        try {
+            val words = T.transcribe(context, speech, Uri.parse(cur.entity.sourceUri)) { p, l ->
+                listenProgress.value = p to l
+                onProgress(p, l)
+            }
+            val phrases = T.phrases(words)
+            val updated = analysis.copy(
+                transcript = phrases, language = "en",
+                speechRatio = T.speechRatio(words, analysis.durationMs),
+            )
+            _open.value = _open.value?.copy(analysis = updated)
+            saveNow()
+            return phrases
+        } finally {
+            listenProgress.value = null
+        }
+    }
+
     private val stepNames = listOf("Reading video", "Detecting scenes", "Reading audio", "Finding highlights", "Directing the edit", "Preparing edit plan")
     private fun updateSteps(current: String) {
         val idx = stepNames.indexOf(current).let { if (it < 0) stepNames.size else it }
@@ -276,21 +416,37 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
         val s = settings.state.value
         return try {
             val analysis = ensureAnalysis() ?: return null
-            aiProgress.value = 0.85f to "Directing the edit"
+            aiProgress.value = 0.6f to "Directing the edit"
             updateSteps("Directing the edit")
+            val revisePlan = if (revise) cur.plan.takeIf { it.intents.isNotEmpty() } else null
+            llmDirector.progress = { p -> aiProgress.value = (0.6f + 0.25f * p) to "AI director is deciding" }
             val request = DirectorRequest(
                 prompt = prompt, analysis = analysis,
-                currentPlan = if (revise) cur.plan.takeIf { it.intents.isNotEmpty() } else null,
+                currentPlan = revisePlan,
+                currentDecision = revisePlan?.let { pl -> lastDecisions[cur.entity.id] ?: DirectorDecision(
+                    understanding = "Current edit", style = "energetic",
+                    output = com.toonmaker.studio.ai.director.DecisionOutput(pl.output.aspect, pl.output.targetDurationMs ?: 30_000, pl.output.preset ?: "custom"),
+                    intents = pl.intents, notes = "") },
                 preferredAspect = pendingAspect ?: cur.plan.output.aspect,
                 preferredDurationMs = s.defaultDurationSec * 1000L,
                 template = pendingTemplate,
             )
             val decision = director.direct(request)
+            // Captions asked for and the speech model is installed: listen to the video first.
+            var used = analysis
+            if (decision.intents.any { it.type == "auto_captions" } && analysis.transcript.isEmpty() && speech.isInstalled()) {
+                runCatching {
+                    ensureTranscript { p, _ -> aiProgress.value = (0.85f + 0.1f * p) to "Listening to speech" }
+                }.onFailure { android.util.Log.w("ToonMaker", "captions skipped", it) }
+                used = _open.value?.analysis ?: analysis
+            }
+            val finalDecision = if (used.transcript.isNotEmpty() && decision.notes.contains(com.toonmaker.studio.ai.director.CAPTIONS_PENDING_NOTE))
+                decision.copy(notes = decision.notes.replace(com.toonmaker.studio.ai.director.CAPTIONS_PENDING_NOTE, "Captions made from the speech").trim()) else decision
             aiProgress.value = 0.95f to "Preparing edit plan"
             updateSteps("Preparing edit plan")
-            val (compiled, report) = withContext(Dispatchers.Default) { PlanCompiler.compile(decision, analysis, cur.entity.id) }
+            val (compiled, report) = withContext(Dispatchers.Default) { PlanCompiler.compile(finalDecision, used, cur.entity.id) }
             val merged = PlanOps.mergeAi(cur.plan, compiled)
-            val d = AiDraft(prompt, decision, merged, report, director.lastUsed, cur.plan)
+            val d = AiDraft(prompt, finalDecision, merged, report, director.lastUsed, cur.plan)
             _draft.value = d
             aiProgress.value = 1f to "Done"
             aiSteps.value = stepNames.map { it to true }
@@ -316,6 +472,7 @@ class Studio(val context: Context, val db: AppDatabase, val settings: SettingsSt
 
     fun applyDraft() {
         val d = _draft.value ?: return
+        _open.value?.entity?.id?.let { lastDecisions[it] = d.decision }
         edit("AI edit: ${d.prompt.take(40)}") { d.plan }
         _draft.value = null
     }

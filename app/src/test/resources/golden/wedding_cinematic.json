@@ -1193,6 +1193,12 @@
   }
  ],
  "prompt_text": "<|im_start|>system\nYou are Director, the AI film editor in a mobile video app. Make every creative decision yourself like a professional director and answer with one Director Decision JSON object only.<|im_end|>\n<|im_start|>user\nREQUEST: make a cinematic 60 second wedding highlight, smooth transitions\nVIDEO: 3:20 (199.9s) 1080x1080 square | speech 17% lang te | music yes | noise medium | faces up to 8 | scenes stage,outdoor,hall\nUSABLE: 199.9s in 30 clips\nCLIPS (id start len kind score faces motion [events] \"speech\"):\nc00 0.0 14.5s talk .30 f2 [applause] \"అందరికీ నమస్కారం, మా ఛానెల్‌కి స్వాగతం వాతావరణం చాలా బాగుంది ఈ ఫోన్ ...\"\nc01 14.5 1.8s talk .52 f2 m.4 [applause] \"ఇక్కడ ఫుడ్ చాలా టేస్టీగా ఉంది\"\nc02 16.2 3.8s action .45 f2 m.4 [applause]\nc03 20.0 8.3s broll .33 f2 m.4\nc04 28.4 2.5s broll .45 f8\nc05 30.8 5.8s talk .41 f8 \"వాతావరణం చాలా బాగుంది ముందుగా రెండు స్పూన్ల నూనె వేయండి కష్టపడితేనే ఫలితం ...\"\nc06 36.7 2.4s broll .42 f8\nc07 39.0 2.4s action .47 f8 [applause]\nc08 41.4 1.6s action .43 f3 m.4 [applause]\nc09 42.9 5.5s talk .61 f3 m.4 \"ఈ ఫోన్ రెండు వారాలు వాడాను ఇలాంటిది ఎప్పుడూ చూడలేదు! ఇప్పుడు బాగా ...\"\nc10 48.4 13.2s broll .34 f8 m.3\nc11 61.6 9.2s broll .36 f4 m.3\nc12 70.8 7.6s talk .38 f4 m.4 \"మనం ఇప్పుడు మార్కెట్‌కి వెళ్తున్నాం మనం ఇప్పుడు మార్కెట్‌కి వెళ్తున్నాం\"\nc13 78.4 5.5s talk .50 f7 m.4 \"ఏం జరిగిందో మీరు నమ్మరు!\"\nc14 83.9 3.6s broll .41 f7 m.5\nc15 87.5 3.6s broll .47 f7 m.5\nc16 91.0 9.2s broll .36 f7 m.4\nc17 100.2 6.4s talk .37 f3 m.4 \"ఈ స్టెప్ చాలా ముఖ్యం\"\nc18 106.6 9.4s talk .37 f4 m.3 [applause] \"ఈ ఫోన్ రెండు వారాలు వాడాను వాతావరణం చాలా బాగుంది\"\nc19 116.0 1.6s talk .78 f4 m.3 \"కేవలం ఐదు నిమిషాల్లో రెడీ!\"\nc20 117.6 8.8s broll .39 f5 m.3\nc21 126.4 2.8s action .55 f5 m.3 [applause]\nc22 129.3 3.3s action .53 f6 m.3 [applause]\nc23 132.6 16.8s broll .32 f6 m.4\nc24 149.4 4.7s talk .48 f5 m.4 \"ఇలాంటిది ఎప్పుడూ చూడలేదు!\"\nc25 154.1 3.4s broll .47 f5 m.3\nc26 157.6 3.4s broll .38 f5 m.3\nc27 161.0 14.4s talk .33 f8 \"ఈ స్టెప్ చాలా ముఖ్యం ముందుగా రెండు స్పూన్ల నూనె వేయండి ఇక్కడ ...\"\nc28 175.4 11.2s talk .32 f8 m.3 \"వీడియో నచ్చితే లైక్ చేయండి ధన్యవాదాలు\"\nc29 186.6 13.3s talk .34 f8 m.4 \"నెక్స్ట్ వీడియోలో కలుద్దాం వీడియో నచ్చితే లైక్ చేయండి\"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "limits": {
+  "clips": 29,
+  "emoji": 12,
+  "sfx": 11,
+  "zoom": 20
+ },
  "decision": {
   "understanding": "60 s vertical short from a wedding video, cinematic style",
   "style": "cinematic",

@@ -385,7 +385,6 @@ fun AiToolsScreen() {
     val studio = LocalStudio.current
     val nav = LocalNav.current
     val ctx = LocalContext.current
-    var soon by remember { mutableStateOf<String?>(null) }
     val open by studio.open.collectAsState()
     Screen("AI Tools", onBack = { nav.popBackStack() }) {
         Column(Modifier.weight(1f).verticalScrollCompat()) {
@@ -400,16 +399,12 @@ fun AiToolsScreen() {
             }
             AiToolRow("Remove Silences", "Cut pauses automatically", Icons.Filled.VolumeOff, 3) { studio.pendingPrompt = "Remove silent parts"; nav.navigate(R.ANALYZE) }
             AiToolRow("Review AI changes", "Keep or undo each change", Icons.Filled.FactCheck, 4) { nav.navigate(R.AI_REVIEW) }
-            AiToolRow("Remove Background", "AI cutout", Icons.Filled.PersonRemove, 5, soon = true) { soon = "Remove Background" }
-            AiToolRow("Remove Object", "Erase unwanted things", Icons.Filled.CleaningServices, 0, soon = true) { soon = "Remove Object" }
-            AiToolRow("Noise Reduction", "Clear audio", Icons.Filled.GraphicEq, 1, soon = true) { soon = "Noise Reduction" }
+            AiToolRow("Remove Background", "AI cutout: blur, colour, green screen or picture", Icons.Filled.PersonRemove, 5) { if (open != null) nav.navigate(R.clipTool(ClipToolKind.BACKGROUND)) }
+            AiToolRow("Remove Object", "Erase logos, text, small objects", Icons.Filled.CleaningServices, 0) { if (open != null) nav.navigate(R.clipTool(ClipToolKind.OBJECT)) }
+            AiToolRow("Noise Reduction", "Remove hiss, hum and wind", Icons.Filled.GraphicEq, 1) { if (open != null) nav.navigate(R.clipTool(ClipToolKind.DENOISE)) }
+            AiToolRow("Stabilize", "Smooth shaky video", Icons.Filled.Vibration, 2) { if (open != null) nav.navigate(R.clipTool(ClipToolKind.STABILIZE)) }
             if (open == null) Hint("Open a project to use these tools.")
         }
-    }
-    soon?.let { s ->
-        AlertDialog(onDismissRequest = { soon = null }, confirmButton = { TextButton(onClick = { soon = null }) { Text("OK") } },
-            title = { Text("$s needs an AI model pack") },
-            text = { Text("$s runs on free, open-source on-device models that will be added as an optional download in AI Models. Nothing is uploaded and it will stay free.") })
     }
 }
 

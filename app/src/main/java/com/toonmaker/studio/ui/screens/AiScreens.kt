@@ -106,6 +106,12 @@ fun AiPromptScreen() {
                 Bubble(false, if (revising) "Your edit is ready. Tell me what to change, like \"make it 15 seconds\", \"remove the music\" or \"add more emojis\"."
                 else "Hi! I'm your AI director. Tell me how you want to edit your video. I'll pick the best moments, style and sound.")
             }
+            item {
+                val ms by studio.directorModel.state.collectAsState()
+                if (com.toonmaker.llm.LlamaNative.loaded && ms !is com.toonmaker.studio.ai.director.DirectorModelStore.State.Ready) {
+                    com.toonmaker.studio.ui.components.DirectorModelCard()
+                }
+            }
             items(chat) { Bubble(it.fromUser, it.text) }
         }
         Text("Suggestions:", color = Tm.Muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp))

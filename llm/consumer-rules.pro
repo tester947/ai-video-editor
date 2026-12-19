@@ -1,0 +1,3 @@
+-keep class com.toonmaker.llm.LlamaNative { *; }
+-keep interface com.toonmaker.llm.LlamaNative$TokenListener { *; }
+-keep class * implements com.toonmaker.llm.LlamaNative$TokenListener { boolean onToken(int); }

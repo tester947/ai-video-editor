@@ -8,19 +8,27 @@ import android.util.Log
  * back to the rule-based director so the user always gets an edit.
  */
 class FallbackDirector(
-    private val primary: DirectorModel?,
+    var primary: DirectorModel?,
     private val fallback: DirectorModel = RuleBasedDirector(),
 ) : DirectorModel {
-    override val name: String get() = primary?.name ?: fallback.name
+    override val name: String get() = primary?.takeIf { it !is LlmDirector || it.available }?.name ?: fallback.name
     var lastUsed: String = fallback.name
+        private set
+    /** Why the primary director was skipped on the last request, or null. */
+    var lastFailure: String? = null
         private set
 
     override suspend fun direct(request: DirectorRequest): DirectorDecision {
-        if (primary != null) {
+        lastFailure = null
+        val p = primary
+        if (p != null && (p !is LlmDirector || p.available)) {
             try {
-                return primary.direct(request).also { lastUsed = primary.name }
+                return p.direct(request).also { lastUsed = p.name }
+            } catch (c: kotlinx.coroutines.CancellationException) {
+                throw c
             } catch (t: Throwable) {
                 Log.w("Director", "Primary director failed, using fallback", t)
+                lastFailure = t.message ?: t.javaClass.simpleName
             }
         }
         return fallback.direct(request).also { lastUsed = fallback.name }
