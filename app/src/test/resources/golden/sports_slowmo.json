@@ -1,0 +1,1121 @@
+{
+ "name": "sports_slowmo",
+ "user_prompt": "best action moments with slow motion for tiktok",
+ "analysis": {
+  "media_id": "vid_sports_slowmo",
+  "duration_ms": 58843,
+  "width": 1080,
+  "height": 1080,
+  "fps": 60,
+  "language": "en",
+  "speech_ratio": 0.08,
+  "has_music": false,
+  "noise_level": 0.58,
+  "scenes": [
+   {
+    "start_ms": 0,
+    "end_ms": 8396,
+    "motion": 0.71,
+    "faces": 6,
+    "label": "court"
+   },
+   {
+    "start_ms": 8396,
+    "end_ms": 16121,
+    "motion": 0.91,
+    "faces": 2,
+    "label": "field"
+   },
+   {
+    "start_ms": 16121,
+    "end_ms": 29570,
+    "motion": 0.64,
+    "faces": 6,
+    "label": "court"
+   },
+   {
+    "start_ms": 29570,
+    "end_ms": 36898,
+    "motion": 0.78,
+    "faces": 4,
+    "label": "field"
+   },
+   {
+    "start_ms": 36898,
+    "end_ms": 41830,
+    "motion": 0.8,
+    "faces": 2,
+    "label": "field"
+   },
+   {
+    "start_ms": 41830,
+    "end_ms": 44957,
+    "motion": 0.53,
+    "faces": 4,
+    "label": "court"
+   },
+   {
+    "start_ms": 44957,
+    "end_ms": 48290,
+    "motion": 0.62,
+    "faces": 6,
+    "label": "court"
+   },
+   {
+    "start_ms": 48290,
+    "end_ms": 56134,
+    "motion": 0.95,
+    "faces": 3,
+    "label": "outdoor"
+   },
+   {
+    "start_ms": 56134,
+    "end_ms": 58843,
+    "motion": 0.79,
+    "faces": 0,
+    "label": "outdoor"
+   }
+  ],
+  "transcript": [
+   {
+    "start_ms": 1691,
+    "end_ms": 2305,
+    "text": "final over"
+   },
+   {
+    "start_ms": 11337,
+    "end_ms": 14595,
+    "text": "the crowd is on its feet come on boys"
+   },
+   {
+    "start_ms": 26876,
+    "end_ms": 27608,
+    "text": "great pass"
+   }
+  ],
+  "audio_events": [
+   {
+    "start_ms": 12608,
+    "end_ms": 14587,
+    "type": "crowd"
+   },
+   {
+    "start_ms": 16782,
+    "end_ms": 17872,
+    "type": "cheer"
+   },
+   {
+    "start_ms": 25421,
+    "end_ms": 26521,
+    "type": "cheer"
+   }
+  ],
+  "silences": [
+   {
+    "start_ms": 2305,
+    "end_ms": 5340
+   },
+   {
+    "start_ms": 5340,
+    "end_ms": 7748
+   },
+   {
+    "start_ms": 7748,
+    "end_ms": 11337
+   },
+   {
+    "start_ms": 14595,
+    "end_ms": 15775
+   },
+   {
+    "start_ms": 15775,
+    "end_ms": 20911
+   },
+   {
+    "start_ms": 20911,
+    "end_ms": 26876
+   },
+   {
+    "start_ms": 27608,
+    "end_ms": 28484
+   },
+   {
+    "start_ms": 28484,
+    "end_ms": 30127
+   },
+   {
+    "start_ms": 30127,
+    "end_ms": 38706
+   },
+   {
+    "start_ms": 38706,
+    "end_ms": 42812
+   },
+   {
+    "start_ms": 42812,
+    "end_ms": 51355
+   },
+   {
+    "start_ms": 51355,
+    "end_ms": 55122
+   },
+   {
+    "start_ms": 55122,
+    "end_ms": 58843
+   }
+  ],
+  "highlights": [
+   {
+    "start_ms": 0,
+    "end_ms": 2000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 2000,
+    "end_ms": 4000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 6000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 6000,
+    "end_ms": 8000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 8000,
+    "end_ms": 10000,
+    "score": 0.17
+   },
+   {
+    "start_ms": 10000,
+    "end_ms": 12000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 12000,
+    "end_ms": 14000,
+    "score": 0.58
+   },
+   {
+    "start_ms": 14000,
+    "end_ms": 16000,
+    "score": 0.7
+   },
+   {
+    "start_ms": 16000,
+    "end_ms": 18000,
+    "score": 0.55
+   },
+   {
+    "start_ms": 18000,
+    "end_ms": 20000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 20000,
+    "end_ms": 22000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 22000,
+    "end_ms": 24000,
+    "score": 0.12
+   },
+   {
+    "start_ms": 24000,
+    "end_ms": 26000,
+    "score": 0.51
+   },
+   {
+    "start_ms": 26000,
+    "end_ms": 28000,
+    "score": 0.74
+   },
+   {
+    "start_ms": 28000,
+    "end_ms": 30000,
+    "score": 0.47
+   },
+   {
+    "start_ms": 30000,
+    "end_ms": 32000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 32000,
+    "end_ms": 34000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 34000,
+    "end_ms": 36000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 36000,
+    "end_ms": 38000,
+    "score": 0.19
+   },
+   {
+    "start_ms": 38000,
+    "end_ms": 40000,
+    "score": 0.51
+   },
+   {
+    "start_ms": 40000,
+    "end_ms": 42000,
+    "score": 0.15
+   },
+   {
+    "start_ms": 42000,
+    "end_ms": 44000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 44000,
+    "end_ms": 46000,
+    "score": 0.1
+   },
+   {
+    "start_ms": 46000,
+    "end_ms": 48000,
+    "score": 0.13
+   },
+   {
+    "start_ms": 48000,
+    "end_ms": 50000,
+    "score": 0.12
+   },
+   {
+    "start_ms": 50000,
+    "end_ms": 52000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 52000,
+    "end_ms": 54000,
+    "score": 0.25
+   },
+   {
+    "start_ms": 54000,
+    "end_ms": 56000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 56000,
+    "end_ms": 58000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 58000,
+    "end_ms": 58843,
+    "score": 0.27
+   }
+  ]
+ },
+ "current_plan": null,
+ "clips": [
+  {
+   "id": "c00",
+   "start_ms": 0,
+   "end_ms": 2305,
+   "kind": "talk",
+   "score": 0.42,
+   "motion": 0.7,
+   "faces": 6,
+   "events": [],
+   "text": "final over",
+   "speakers": []
+  },
+  {
+   "id": "c01",
+   "start_ms": 2305,
+   "end_ms": 5350,
+   "kind": "action",
+   "score": 0.43,
+   "motion": 0.7,
+   "faces": 6,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c02",
+   "start_ms": 5350,
+   "end_ms": 8396,
+   "kind": "action",
+   "score": 0.27,
+   "motion": 0.7,
+   "faces": 6,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c03",
+   "start_ms": 8396,
+   "end_ms": 11337,
+   "kind": "action",
+   "score": 0.31,
+   "motion": 0.9,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c04",
+   "start_ms": 11337,
+   "end_ms": 14595,
+   "kind": "talk",
+   "score": 0.58,
+   "motion": 0.9,
+   "faces": 2,
+   "events": [
+    "crowd"
+   ],
+   "text": "the crowd is on its feet come on boys",
+   "speakers": []
+  },
+  {
+   "id": "c05",
+   "start_ms": 14595,
+   "end_ms": 16121,
+   "kind": "action",
+   "score": 0.69,
+   "motion": 0.9,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c06",
+   "start_ms": 16121,
+   "end_ms": 19706,
+   "kind": "action",
+   "score": 0.39,
+   "motion": 0.6,
+   "faces": 6,
+   "events": [
+    "cheer"
+   ],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c07",
+   "start_ms": 19706,
+   "end_ms": 23291,
+   "kind": "action",
+   "score": 0.27,
+   "motion": 0.6,
+   "faces": 6,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c08",
+   "start_ms": 23291,
+   "end_ms": 27608,
+   "kind": "talk",
+   "score": 0.53,
+   "motion": 0.6,
+   "faces": 6,
+   "events": [
+    "cheer"
+   ],
+   "text": "great pass",
+   "speakers": []
+  },
+  {
+   "id": "c09",
+   "start_ms": 27608,
+   "end_ms": 29570,
+   "kind": "action",
+   "score": 0.52,
+   "motion": 0.6,
+   "faces": 6,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c10",
+   "start_ms": 29570,
+   "end_ms": 33234,
+   "kind": "action",
+   "score": 0.34,
+   "motion": 0.8,
+   "faces": 4,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c11",
+   "start_ms": 33234,
+   "end_ms": 36898,
+   "kind": "action",
+   "score": 0.22,
+   "motion": 0.8,
+   "faces": 4,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c12",
+   "start_ms": 36898,
+   "end_ms": 39364,
+   "kind": "action",
+   "score": 0.37,
+   "motion": 0.8,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c13",
+   "start_ms": 39364,
+   "end_ms": 41830,
+   "kind": "action",
+   "score": 0.24,
+   "motion": 0.8,
+   "faces": 2,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c14",
+   "start_ms": 41830,
+   "end_ms": 44957,
+   "kind": "broll",
+   "score": 0.26,
+   "motion": 0.5,
+   "faces": 4,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c15",
+   "start_ms": 44957,
+   "end_ms": 48290,
+   "kind": "action",
+   "score": 0.12,
+   "motion": 0.6,
+   "faces": 6,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c16",
+   "start_ms": 48290,
+   "end_ms": 52212,
+   "kind": "action",
+   "score": 0.26,
+   "motion": 0.9,
+   "faces": 3,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c17",
+   "start_ms": 52212,
+   "end_ms": 56134,
+   "kind": "action",
+   "score": 0.31,
+   "motion": 0.9,
+   "faces": 3,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c18",
+   "start_ms": 56134,
+   "end_ms": 58843,
+   "kind": "action",
+   "score": 0.29,
+   "motion": 0.8,
+   "faces": 0,
+   "events": [],
+   "text": "",
+   "speakers": []
+  }
+ ],
+ "prompt_text": "<|im_start|>system\nYou are Director, the AI film editor in a mobile video app. Make every creative decision yourself like a professional director and answer with one Director Decision JSON object only.<|im_end|>\n<|im_start|>user\nREQUEST: best action moments with slow motion for tiktok\nVIDEO: 0:59 (58.8s) 1080x1080 square | speech 8% lang en | music no | noise medium | faces up to 6 | scenes court,outdoor,field\nUSABLE: 58.8s in 19 clips\nCLIPS (id start len kind score faces motion [events] \"speech\"):\nc00 0.0 2.3s talk .42 f6 m.7 \"final over\"\nc01 2.3 3.0s action .43 f6 m.7\nc02 5.3 3.0s action .27 f6 m.7\nc03 8.4 2.9s action .31 f2 m.9\nc04 11.3 3.3s talk .58 f2 m.9 [crowd] \"the crowd is on its feet come on boys\"\nc05 14.6 1.5s action .69 f2 m.9\nc06 16.1 3.6s action .39 f6 m.6 [cheer]\nc07 19.7 3.6s action .27 f6 m.6\nc08 23.3 4.3s talk .53 f6 m.6 [cheer] \"great pass\"\nc09 27.6 2.0s action .52 f6 m.6\nc10 29.6 3.7s action .34 f4 m.8\nc11 33.2 3.7s action .22 f4 m.8\nc12 36.9 2.5s action .37 f2 m.8\nc13 39.4 2.5s action .24 f2 m.8\nc14 41.8 3.1s broll .26 f4 m.5\nc15 45.0 3.3s action .12 f6 m.6\nc16 48.3 3.9s action .26 f3 m.9\nc17 52.2 3.9s action .31 f3 m.9\nc18 56.1 2.7s action .29 m.8<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "decision": {
+  "understanding": "30 s TikTok from a sports video, hype style, best action",
+  "style": "hype",
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 30000,
+   "preset": "shorts_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c05",
+     "clips": [
+      "c05",
+      "c01",
+      "c03",
+      "c06",
+      "c08",
+      "c09",
+      "c10",
+      "c12",
+      "c17",
+      "c04"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "reframe",
+    "params": {
+     "mode": "face_track"
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "speed",
+    "params": {
+     "clips": [
+      "c05"
+     ],
+     "factor": 0.5
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "smart_zoom",
+    "params": {
+     "clips": [
+      "c04",
+      "c08"
+     ],
+     "scale": 1.2,
+     "anchor": "face"
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "transitions",
+    "params": {
+     "style": "zoom",
+     "duration_ms": 250
+    }
+   },
+   {
+    "id": "op_6",
+    "type": "filter",
+    "params": {
+     "look": "vibrant",
+     "intensity": 0.5
+    }
+   },
+   {
+    "id": "op_7",
+    "type": "add_emoji",
+    "params": {
+     "items": [
+      {
+       "clip": "c06",
+       "emoji": "🔥"
+      },
+      {
+       "clip": "c08",
+       "emoji": "🎉"
+      },
+      {
+       "clip": "c04",
+       "emoji": "🙌"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_8",
+    "type": "add_sound_effect",
+    "params": {
+     "items": [
+      {
+       "clip": "c01",
+       "sfx": "whoosh"
+      },
+      {
+       "clip": "c06",
+       "sfx": "boom"
+      },
+      {
+       "clip": "c08",
+       "sfx": "boom"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_9",
+    "type": "background_music",
+    "params": {
+     "mood": "hype",
+     "volume_db": -16,
+     "duck_under_speech": false
+    }
+   }
+  ],
+  "notes": "I open on the most exciting shot at 0:14 to hook viewers in the first seconds, then 9 more moments building to the strongest shot for about 32 s. Added punch-in zooms on the key lines, slow motion on the peak moment at 0:14, emojis on the reactions and hype music."
+ },
+ "edit_plan": {
+  "schema_version": "1.0",
+  "project_id": "proj_sports_slowmo",
+  "source": {
+   "media_id": "vid_sports_slowmo",
+   "duration_ms": 58843,
+   "width": 1080,
+   "height": 1080
+  },
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 30000,
+   "preset": "shorts_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c05",
+     "clips": [
+      "c05",
+      "c01",
+      "c03",
+      "c06",
+      "c08",
+      "c09",
+      "c10",
+      "c12",
+      "c17",
+      "c04"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "reframe",
+    "params": {
+     "mode": "face_track"
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "speed",
+    "params": {
+     "clips": [
+      "c05"
+     ],
+     "factor": 0.5
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "smart_zoom",
+    "params": {
+     "clips": [
+      "c04",
+      "c08"
+     ],
+     "scale": 1.2,
+     "anchor": "face"
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "transitions",
+    "params": {
+     "style": "zoom",
+     "duration_ms": 250
+    }
+   },
+   {
+    "id": "op_6",
+    "type": "filter",
+    "params": {
+     "look": "vibrant",
+     "intensity": 0.5
+    }
+   },
+   {
+    "id": "op_7",
+    "type": "add_emoji",
+    "params": {
+     "items": [
+      {
+       "clip": "c06",
+       "emoji": "🔥"
+      },
+      {
+       "clip": "c08",
+       "emoji": "🎉"
+      },
+      {
+       "clip": "c04",
+       "emoji": "🙌"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_8",
+    "type": "add_sound_effect",
+    "params": {
+     "items": [
+      {
+       "clip": "c01",
+       "sfx": "whoosh"
+      },
+      {
+       "clip": "c06",
+       "sfx": "boom"
+      },
+      {
+       "clip": "c08",
+       "sfx": "boom"
+      }
+     ]
+    }
+   },
+   {
+    "id": "op_9",
+    "type": "background_music",
+    "params": {
+     "mood": "hype",
+     "volume_db": -16,
+     "duck_under_speech": false
+    }
+   }
+  ],
+  "tracks": [
+   {
+    "id": "video",
+    "kind": "video",
+    "items": [
+     {
+      "id": "v0",
+      "from_op": "op_1",
+      "src_in_ms": 14595,
+      "src_out_ms": 16121,
+      "start_ms": 0,
+      "end_ms": 3052,
+      "confidence": 0.84,
+      "reason": "c05 action score 0.69 hook",
+      "effects": [
+       {
+        "type": "speed",
+        "from": 0.5,
+        "to": 0.5,
+        "from_op": "op_3"
+       }
+      ]
+     },
+     {
+      "id": "v1",
+      "from_op": "op_1",
+      "src_in_ms": 2305,
+      "src_out_ms": 5350,
+      "start_ms": 3052,
+      "end_ms": 6097,
+      "confidence": 0.71,
+      "reason": "c01 action score 0.43"
+     },
+     {
+      "id": "v2",
+      "from_op": "op_1",
+      "src_in_ms": 8396,
+      "src_out_ms": 11337,
+      "start_ms": 6097,
+      "end_ms": 9038,
+      "confidence": 0.66,
+      "reason": "c03 action score 0.31"
+     },
+     {
+      "id": "v3",
+      "from_op": "op_1",
+      "src_in_ms": 16121,
+      "src_out_ms": 19706,
+      "start_ms": 9038,
+      "end_ms": 12623,
+      "confidence": 0.7,
+      "reason": "c06 action score 0.39"
+     },
+     {
+      "id": "v4",
+      "from_op": "op_1",
+      "src_in_ms": 23291,
+      "src_out_ms": 27608,
+      "start_ms": 12623,
+      "end_ms": 16940,
+      "confidence": 0.77,
+      "reason": "c08 talk score 0.53",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_4"
+       }
+      ]
+     },
+     {
+      "id": "v5",
+      "from_op": "op_1",
+      "src_in_ms": 27608,
+      "src_out_ms": 29570,
+      "start_ms": 16940,
+      "end_ms": 18902,
+      "confidence": 0.76,
+      "reason": "c09 action score 0.52"
+     },
+     {
+      "id": "v6",
+      "from_op": "op_1",
+      "src_in_ms": 29570,
+      "src_out_ms": 33234,
+      "start_ms": 18902,
+      "end_ms": 22566,
+      "confidence": 0.67,
+      "reason": "c10 action score 0.34"
+     },
+     {
+      "id": "v7",
+      "from_op": "op_1",
+      "src_in_ms": 36898,
+      "src_out_ms": 39364,
+      "start_ms": 22566,
+      "end_ms": 25032,
+      "confidence": 0.69,
+      "reason": "c12 action score 0.37"
+     },
+     {
+      "id": "v8",
+      "from_op": "op_1",
+      "src_in_ms": 52212,
+      "src_out_ms": 56134,
+      "start_ms": 25032,
+      "end_ms": 28954,
+      "confidence": 0.66,
+      "reason": "c17 action score 0.31"
+     },
+     {
+      "id": "v9",
+      "from_op": "op_1",
+      "src_in_ms": 11337,
+      "src_out_ms": 14595,
+      "start_ms": 28954,
+      "end_ms": 32212,
+      "confidence": 0.79,
+      "reason": "c04 talk score 0.58",
+      "effects": [
+       {
+        "type": "zoom",
+        "from": 1.2,
+        "to": 1.2,
+        "anchor": "face",
+        "from_op": "op_4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "stickers",
+    "kind": "sticker",
+    "items": [
+     {
+      "id": "st0",
+      "from_op": "op_7",
+      "start_ms": 9699,
+      "end_ms": 11199,
+      "asset_id": "emoji:🔥",
+      "text": "🔥",
+      "style": "pop_in"
+     },
+     {
+      "id": "st1",
+      "from_op": "op_7",
+      "start_ms": 14753,
+      "end_ms": 16253,
+      "asset_id": "emoji:🎉",
+      "text": "🎉",
+      "style": "pop_in"
+     },
+     {
+      "id": "st2",
+      "from_op": "op_7",
+      "start_ms": 29154,
+      "end_ms": 30654,
+      "asset_id": "emoji:🙌",
+      "text": "🙌",
+      "style": "pop_in"
+     }
+    ]
+   },
+   {
+    "id": "sfx",
+    "kind": "sfx",
+    "items": [
+     {
+      "id": "sfx0",
+      "from_op": "op_8",
+      "start_ms": 2902,
+      "end_ms": 3702,
+      "asset_id": "sfx:whoosh"
+     },
+     {
+      "id": "sfx1",
+      "from_op": "op_8",
+      "start_ms": 9699,
+      "end_ms": 10499,
+      "asset_id": "sfx:boom"
+     },
+     {
+      "id": "sfx2",
+      "from_op": "op_8",
+      "start_ms": 14753,
+      "end_ms": 15553,
+      "asset_id": "sfx:boom"
+     }
+    ]
+   },
+   {
+    "id": "music",
+    "kind": "music",
+    "items": [
+     {
+      "id": "mus0",
+      "from_op": "op_9",
+      "start_ms": 0,
+      "end_ms": 32212,
+      "asset_id": "music:hype",
+      "style": "volume_db=-16;duck=0;fade_out_ms=1500"
+     }
+    ]
+   },
+   {
+    "id": "effects",
+    "kind": "effect",
+    "items": [
+     {
+      "id": "fx_filter",
+      "from_op": "op_6",
+      "start_ms": 0,
+      "end_ms": 32212,
+      "style": "filter:vibrant;intensity=0.5"
+     },
+     {
+      "id": "fx_reframe",
+      "from_op": "op_2",
+      "start_ms": 0,
+      "end_ms": 32212,
+      "style": "reframe:face_track;aspect=9:16"
+     },
+     {
+      "id": "fx_tr0",
+      "from_op": "op_5",
+      "start_ms": 2927,
+      "end_ms": 3177,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr1",
+      "from_op": "op_5",
+      "start_ms": 5972,
+      "end_ms": 6222,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr2",
+      "from_op": "op_5",
+      "start_ms": 8913,
+      "end_ms": 9163,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr3",
+      "from_op": "op_5",
+      "start_ms": 12498,
+      "end_ms": 12748,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr4",
+      "from_op": "op_5",
+      "start_ms": 16815,
+      "end_ms": 17065,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr5",
+      "from_op": "op_5",
+      "start_ms": 18777,
+      "end_ms": 19027,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr6",
+      "from_op": "op_5",
+      "start_ms": 22441,
+      "end_ms": 22691,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr7",
+      "from_op": "op_5",
+      "start_ms": 24907,
+      "end_ms": 25157,
+      "style": "transition:zoom"
+     },
+     {
+      "id": "fx_tr8",
+      "from_op": "op_5",
+      "start_ms": 28829,
+      "end_ms": 29079,
+      "style": "transition:zoom"
+     }
+    ]
+   }
+  ],
+  "locks": []
+ },
+ "compile_report": {
+  "duration_ms": 32212,
+  "clips_used": [
+   "c05",
+   "c01",
+   "c03",
+   "c06",
+   "c08",
+   "c09",
+   "c10",
+   "c12",
+   "c17",
+   "c04"
+  ],
+  "warnings": []
+ }
+}

@@ -1,0 +1,2369 @@
+{
+ "name": "cooking_keep_all",
+ "user_prompt": "just clean it up and keep everything, remove the pauses",
+ "analysis": {
+  "media_id": "vid_cooking_keep_all",
+  "duration_ms": 222478,
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "language": "en",
+  "speech_ratio": 0.26,
+  "has_music": true,
+  "noise_level": 0.33,
+  "scenes": [
+   {
+    "start_ms": 0,
+    "end_ms": 18895,
+    "motion": 0.19,
+    "faces": 0,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 18895,
+    "end_ms": 33221,
+    "motion": 0.19,
+    "faces": 1,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 33221,
+    "end_ms": 45107,
+    "motion": 0.33,
+    "faces": 0,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 45107,
+    "end_ms": 66059,
+    "motion": 0.16,
+    "faces": 1,
+    "label": "food"
+   },
+   {
+    "start_ms": 66059,
+    "end_ms": 82601,
+    "motion": 0.31,
+    "faces": 1,
+    "label": "food"
+   },
+   {
+    "start_ms": 82601,
+    "end_ms": 96823,
+    "motion": 0.3,
+    "faces": 1,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 96823,
+    "end_ms": 120427,
+    "motion": 0.26,
+    "faces": 1,
+    "label": "food"
+   },
+   {
+    "start_ms": 120427,
+    "end_ms": 135232,
+    "motion": 0.34,
+    "faces": 0,
+    "label": "food"
+   },
+   {
+    "start_ms": 135232,
+    "end_ms": 143038,
+    "motion": 0.14,
+    "faces": 0,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 143038,
+    "end_ms": 158637,
+    "motion": 0.14,
+    "faces": 0,
+    "label": "food"
+   },
+   {
+    "start_ms": 158637,
+    "end_ms": 171544,
+    "motion": 0.12,
+    "faces": 1,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 171544,
+    "end_ms": 194996,
+    "motion": 0.16,
+    "faces": 1,
+    "label": "food"
+   },
+   {
+    "start_ms": 194996,
+    "end_ms": 204701,
+    "motion": 0.18,
+    "faces": 1,
+    "label": "kitchen"
+   },
+   {
+    "start_ms": 204701,
+    "end_ms": 222478,
+    "motion": 0.18,
+    "faces": 1,
+    "label": "food"
+   }
+  ],
+  "transcript": [
+   {
+    "start_ms": 1315,
+    "end_ms": 2443,
+    "text": "welcome to my kitchen"
+   },
+   {
+    "start_ms": 2671,
+    "end_ms": 5902,
+    "text": "the secret is fresh ginger mix everything really well"
+   },
+   {
+    "start_ms": 12496,
+    "end_ms": 14019,
+    "text": "cover it and wait"
+   },
+   {
+    "start_ms": 20100,
+    "end_ms": 21718,
+    "text": "the secret is fresh ginger"
+   },
+   {
+    "start_ms": 22768,
+    "end_ms": 24804,
+    "text": "keep the flame on medium"
+   },
+   {
+    "start_ms": 27151,
+    "end_ms": 28197,
+    "text": "garnish with coriander"
+   },
+   {
+    "start_ms": 34657,
+    "end_ms": 36266,
+    "text": "cover it and wait"
+   },
+   {
+    "start_ms": 42575,
+    "end_ms": 44020,
+    "text": "now add the tomatoes"
+   },
+   {
+    "start_ms": 51523,
+    "end_ms": 53086,
+    "text": "keep the flame on medium"
+   },
+   {
+    "start_ms": 72043,
+    "end_ms": 74726,
+    "text": "now add the tomatoes keep the flame on medium"
+   },
+   {
+    "start_ms": 76064,
+    "end_ms": 77916,
+    "text": "now add the onions and stir"
+   },
+   {
+    "start_ms": 80775,
+    "end_ms": 84422,
+    "text": "keep the flame on medium first add two spoons of oil"
+   },
+   {
+    "start_ms": 86013,
+    "end_ms": 87394,
+    "text": "mix everything really well"
+   },
+   {
+    "start_ms": 92926,
+    "end_ms": 97117,
+    "text": "let it cook for ten minutes cover it and wait"
+   },
+   {
+    "start_ms": 103885,
+    "end_ms": 105360,
+    "text": "mix everything really well"
+   },
+   {
+    "start_ms": 114924,
+    "end_ms": 117028,
+    "text": "let it cook for ten minutes"
+   },
+   {
+    "start_ms": 126002,
+    "end_ms": 127486,
+    "text": "the secret is fresh ginger"
+   },
+   {
+    "start_ms": 129306,
+    "end_ms": 130560,
+    "text": "mix everything really well"
+   },
+   {
+    "start_ms": 134048,
+    "end_ms": 137593,
+    "text": "now add the tomatoes the secret is fresh ginger"
+   },
+   {
+    "start_ms": 147026,
+    "end_ms": 148337,
+    "text": "now add the tomatoes"
+   },
+   {
+    "start_ms": 149037,
+    "end_ms": 151016,
+    "text": "add a pinch of salt"
+   },
+   {
+    "start_ms": 151219,
+    "end_ms": 152808,
+    "text": "mix everything really well"
+   },
+   {
+    "start_ms": 165852,
+    "end_ms": 167819,
+    "text": "keep the flame on medium"
+   },
+   {
+    "start_ms": 172816,
+    "end_ms": 176162,
+    "text": "keep the flame on medium now add the tomatoes"
+   },
+   {
+    "start_ms": 189331,
+    "end_ms": 193005,
+    "text": "now add the tomatoes first add two spoons of oil"
+   },
+   {
+    "start_ms": 193746,
+    "end_ms": 195845,
+    "text": "keep the flame on medium"
+   },
+   {
+    "start_ms": 205088,
+    "end_ms": 206113,
+    "text": "and it's ready"
+   },
+   {
+    "start_ms": 206548,
+    "end_ms": 207479,
+    "text": "and it's ready"
+   },
+   {
+    "start_ms": 213858,
+    "end_ms": 215090,
+    "text": "and it's ready"
+   },
+   {
+    "start_ms": 217016,
+    "end_ms": 217861,
+    "text": "and it's ready"
+   }
+  ],
+  "audio_events": [
+   {
+    "start_ms": 0,
+    "end_ms": 222478,
+    "type": "music"
+   }
+  ],
+  "silences": [],
+  "highlights": [
+   {
+    "start_ms": 0,
+    "end_ms": 2000,
+    "score": 0.25
+   },
+   {
+    "start_ms": 2000,
+    "end_ms": 4000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 4000,
+    "end_ms": 6000,
+    "score": 0.25
+   },
+   {
+    "start_ms": 6000,
+    "end_ms": 8000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 8000,
+    "end_ms": 10000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 10000,
+    "end_ms": 12000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 12000,
+    "end_ms": 14000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 14000,
+    "end_ms": 16000,
+    "score": 0.43
+   },
+   {
+    "start_ms": 16000,
+    "end_ms": 18000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 18000,
+    "end_ms": 20000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 20000,
+    "end_ms": 22000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 22000,
+    "end_ms": 24000,
+    "score": 0.31
+   },
+   {
+    "start_ms": 24000,
+    "end_ms": 26000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 26000,
+    "end_ms": 28000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 28000,
+    "end_ms": 30000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 30000,
+    "end_ms": 32000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 32000,
+    "end_ms": 34000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 34000,
+    "end_ms": 36000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 36000,
+    "end_ms": 38000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 38000,
+    "end_ms": 40000,
+    "score": 0.24
+   },
+   {
+    "start_ms": 40000,
+    "end_ms": 42000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 42000,
+    "end_ms": 44000,
+    "score": 0.43
+   },
+   {
+    "start_ms": 44000,
+    "end_ms": 46000,
+    "score": 0.08
+   },
+   {
+    "start_ms": 46000,
+    "end_ms": 48000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 48000,
+    "end_ms": 50000,
+    "score": 0.24
+   },
+   {
+    "start_ms": 50000,
+    "end_ms": 52000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 52000,
+    "end_ms": 54000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 54000,
+    "end_ms": 56000,
+    "score": 0.36
+   },
+   {
+    "start_ms": 56000,
+    "end_ms": 58000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 58000,
+    "end_ms": 60000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 60000,
+    "end_ms": 62000,
+    "score": 0.36
+   },
+   {
+    "start_ms": 62000,
+    "end_ms": 64000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 64000,
+    "end_ms": 66000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 66000,
+    "end_ms": 68000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 68000,
+    "end_ms": 70000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 70000,
+    "end_ms": 72000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 72000,
+    "end_ms": 74000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 74000,
+    "end_ms": 76000,
+    "score": 0.31
+   },
+   {
+    "start_ms": 76000,
+    "end_ms": 78000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 78000,
+    "end_ms": 80000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 80000,
+    "end_ms": 82000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 82000,
+    "end_ms": 84000,
+    "score": 0.38
+   },
+   {
+    "start_ms": 84000,
+    "end_ms": 86000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 86000,
+    "end_ms": 88000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 88000,
+    "end_ms": 90000,
+    "score": 0.24
+   },
+   {
+    "start_ms": 90000,
+    "end_ms": 92000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 92000,
+    "end_ms": 94000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 94000,
+    "end_ms": 96000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 96000,
+    "end_ms": 98000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 98000,
+    "end_ms": 100000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 100000,
+    "end_ms": 102000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 102000,
+    "end_ms": 104000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 104000,
+    "end_ms": 106000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 106000,
+    "end_ms": 108000,
+    "score": 0.36
+   },
+   {
+    "start_ms": 108000,
+    "end_ms": 110000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 110000,
+    "end_ms": 112000,
+    "score": 0.41
+   },
+   {
+    "start_ms": 112000,
+    "end_ms": 114000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 114000,
+    "end_ms": 116000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 116000,
+    "end_ms": 118000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 118000,
+    "end_ms": 120000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 120000,
+    "end_ms": 122000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 122000,
+    "end_ms": 124000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 124000,
+    "end_ms": 126000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 126000,
+    "end_ms": 128000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 128000,
+    "end_ms": 130000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 130000,
+    "end_ms": 132000,
+    "score": 0.5
+   },
+   {
+    "start_ms": 132000,
+    "end_ms": 134000,
+    "score": 0.24
+   },
+   {
+    "start_ms": 134000,
+    "end_ms": 136000,
+    "score": 0.24
+   },
+   {
+    "start_ms": 136000,
+    "end_ms": 138000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 138000,
+    "end_ms": 140000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 140000,
+    "end_ms": 142000,
+    "score": 0.28
+   },
+   {
+    "start_ms": 142000,
+    "end_ms": 144000,
+    "score": 0.2
+   },
+   {
+    "start_ms": 144000,
+    "end_ms": 146000,
+    "score": 0.31
+   },
+   {
+    "start_ms": 146000,
+    "end_ms": 148000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 148000,
+    "end_ms": 150000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 150000,
+    "end_ms": 152000,
+    "score": 0.17
+   },
+   {
+    "start_ms": 152000,
+    "end_ms": 154000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 154000,
+    "end_ms": 156000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 156000,
+    "end_ms": 158000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 158000,
+    "end_ms": 160000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 160000,
+    "end_ms": 162000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 162000,
+    "end_ms": 164000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 164000,
+    "end_ms": 166000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 166000,
+    "end_ms": 168000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 168000,
+    "end_ms": 170000,
+    "score": 0.2
+   },
+   {
+    "start_ms": 170000,
+    "end_ms": 172000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 172000,
+    "end_ms": 174000,
+    "score": 0.31
+   },
+   {
+    "start_ms": 174000,
+    "end_ms": 176000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 176000,
+    "end_ms": 178000,
+    "score": 0.34
+   },
+   {
+    "start_ms": 178000,
+    "end_ms": 180000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 180000,
+    "end_ms": 182000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 182000,
+    "end_ms": 184000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 184000,
+    "end_ms": 186000,
+    "score": 0.33
+   },
+   {
+    "start_ms": 186000,
+    "end_ms": 188000,
+    "score": 0.23
+   },
+   {
+    "start_ms": 188000,
+    "end_ms": 190000,
+    "score": 0.45
+   },
+   {
+    "start_ms": 190000,
+    "end_ms": 192000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 192000,
+    "end_ms": 194000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 194000,
+    "end_ms": 196000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 196000,
+    "end_ms": 198000,
+    "score": 0.18
+   },
+   {
+    "start_ms": 198000,
+    "end_ms": 200000,
+    "score": 0.21
+   },
+   {
+    "start_ms": 200000,
+    "end_ms": 202000,
+    "score": 0.35
+   },
+   {
+    "start_ms": 202000,
+    "end_ms": 204000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 204000,
+    "end_ms": 206000,
+    "score": 0.3
+   },
+   {
+    "start_ms": 206000,
+    "end_ms": 208000,
+    "score": 0.32
+   },
+   {
+    "start_ms": 208000,
+    "end_ms": 210000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 210000,
+    "end_ms": 212000,
+    "score": 0.29
+   },
+   {
+    "start_ms": 212000,
+    "end_ms": 214000,
+    "score": 0.27
+   },
+   {
+    "start_ms": 214000,
+    "end_ms": 216000,
+    "score": 0.26
+   },
+   {
+    "start_ms": 216000,
+    "end_ms": 218000,
+    "score": 0.37
+   },
+   {
+    "start_ms": 218000,
+    "end_ms": 220000,
+    "score": 0.39
+   },
+   {
+    "start_ms": 220000,
+    "end_ms": 222000,
+    "score": 0.22
+   },
+   {
+    "start_ms": 222000,
+    "end_ms": 222478,
+    "score": 0.29
+   }
+  ]
+ },
+ "current_plan": null,
+ "clips": [
+  {
+   "id": "c00",
+   "start_ms": 0,
+   "end_ms": 14019,
+   "kind": "talk",
+   "score": 0.27,
+   "motion": 0.2,
+   "faces": 0,
+   "events": [],
+   "text": "welcome to my kitchen the secret is fresh ginger mix everything really well cover it and wait",
+   "speakers": []
+  },
+  {
+   "id": "c01",
+   "start_ms": 14019,
+   "end_ms": 16457,
+   "kind": "broll",
+   "score": 0.39,
+   "motion": 0.2,
+   "faces": 0,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c02",
+   "start_ms": 16457,
+   "end_ms": 24804,
+   "kind": "talk",
+   "score": 0.31,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "the secret is fresh ginger keep the flame on medium",
+   "speakers": []
+  },
+  {
+   "id": "c03",
+   "start_ms": 24804,
+   "end_ms": 34657,
+   "kind": "talk",
+   "score": 0.3,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "garnish with coriander",
+   "speakers": []
+  },
+  {
+   "id": "c04",
+   "start_ms": 34657,
+   "end_ms": 45107,
+   "kind": "talk",
+   "score": 0.27,
+   "motion": 0.3,
+   "faces": 0,
+   "events": [],
+   "text": "cover it and wait now add the tomatoes",
+   "speakers": []
+  },
+  {
+   "id": "c05",
+   "start_ms": 45107,
+   "end_ms": 53086,
+   "kind": "talk",
+   "score": 0.28,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "keep the flame on medium",
+   "speakers": []
+  },
+  {
+   "id": "c06",
+   "start_ms": 53086,
+   "end_ms": 56329,
+   "kind": "broll",
+   "score": 0.35,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c07",
+   "start_ms": 56329,
+   "end_ms": 66059,
+   "kind": "broll",
+   "score": 0.29,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c08",
+   "start_ms": 66059,
+   "end_ms": 69051,
+   "kind": "broll",
+   "score": 0.36,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c09",
+   "start_ms": 69051,
+   "end_ms": 76064,
+   "kind": "talk",
+   "score": 0.29,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "now add the tomatoes keep the flame on medium",
+   "speakers": []
+  },
+  {
+   "id": "c10",
+   "start_ms": 76064,
+   "end_ms": 77916,
+   "kind": "talk",
+   "score": 0.41,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "now add the onions and stir",
+   "speakers": []
+  },
+  {
+   "id": "c11",
+   "start_ms": 77916,
+   "end_ms": 84422,
+   "kind": "talk",
+   "score": 0.31,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "keep the flame on medium first add two spoons of oil",
+   "speakers": []
+  },
+  {
+   "id": "c12",
+   "start_ms": 84422,
+   "end_ms": 92926,
+   "kind": "talk",
+   "score": 0.29,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "mix everything really well",
+   "speakers": []
+  },
+  {
+   "id": "c13",
+   "start_ms": 92926,
+   "end_ms": 100501,
+   "kind": "talk",
+   "score": 0.31,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "let it cook for ten minutes cover it and wait",
+   "speakers": []
+  },
+  {
+   "id": "c14",
+   "start_ms": 100501,
+   "end_ms": 105360,
+   "kind": "talk",
+   "score": 0.32,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "mix everything really well",
+   "speakers": []
+  },
+  {
+   "id": "c15",
+   "start_ms": 105360,
+   "end_ms": 108548,
+   "kind": "broll",
+   "score": 0.34,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c16",
+   "start_ms": 108548,
+   "end_ms": 111736,
+   "kind": "broll",
+   "score": 0.37,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c17",
+   "start_ms": 111736,
+   "end_ms": 120427,
+   "kind": "talk",
+   "score": 0.28,
+   "motion": 0.3,
+   "faces": 1,
+   "events": [],
+   "text": "let it cook for ten minutes",
+   "speakers": []
+  },
+  {
+   "id": "c18",
+   "start_ms": 120427,
+   "end_ms": 130560,
+   "kind": "talk",
+   "score": 0.29,
+   "motion": 0.3,
+   "faces": 0,
+   "events": [],
+   "text": "the secret is fresh ginger mix everything really well",
+   "speakers": []
+  },
+  {
+   "id": "c19",
+   "start_ms": 130560,
+   "end_ms": 134048,
+   "kind": "broll",
+   "score": 0.35,
+   "motion": 0.3,
+   "faces": 0,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c20",
+   "start_ms": 134048,
+   "end_ms": 143038,
+   "kind": "talk",
+   "score": 0.24,
+   "motion": 0.2,
+   "faces": 0,
+   "events": [],
+   "text": "now add the tomatoes the secret is fresh ginger",
+   "speakers": []
+  },
+  {
+   "id": "c21",
+   "start_ms": 143038,
+   "end_ms": 152808,
+   "kind": "talk",
+   "score": 0.28,
+   "motion": 0.1,
+   "faces": 0,
+   "events": [],
+   "text": "now add the tomatoes add a pinch of salt mix everything really well",
+   "speakers": []
+  },
+  {
+   "id": "c22",
+   "start_ms": 152808,
+   "end_ms": 155722,
+   "kind": "broll",
+   "score": 0.33,
+   "motion": 0.1,
+   "faces": 0,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c23",
+   "start_ms": 155722,
+   "end_ms": 165852,
+   "kind": "broll",
+   "score": 0.28,
+   "motion": 0.1,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c24",
+   "start_ms": 165852,
+   "end_ms": 176162,
+   "kind": "talk",
+   "score": 0.29,
+   "motion": 0.1,
+   "faces": 1,
+   "events": [],
+   "text": "keep the flame on medium keep the flame on medium now add the tomatoes",
+   "speakers": []
+  },
+  {
+   "id": "c25",
+   "start_ms": 176162,
+   "end_ms": 186038,
+   "kind": "broll",
+   "score": 0.27,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c26",
+   "start_ms": 186038,
+   "end_ms": 195845,
+   "kind": "talk",
+   "score": 0.31,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "now add the tomatoes first add two spoons of oil keep the flame on medium",
+   "speakers": []
+  },
+  {
+   "id": "c27",
+   "start_ms": 195845,
+   "end_ms": 205088,
+   "kind": "broll",
+   "score": 0.26,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "",
+   "speakers": []
+  },
+  {
+   "id": "c28",
+   "start_ms": 205088,
+   "end_ms": 215090,
+   "kind": "talk",
+   "score": 0.29,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "and it's ready and it's ready and it's ready",
+   "speakers": []
+  },
+  {
+   "id": "c29",
+   "start_ms": 215090,
+   "end_ms": 222478,
+   "kind": "talk",
+   "score": 0.32,
+   "motion": 0.2,
+   "faces": 1,
+   "events": [],
+   "text": "and it's ready",
+   "speakers": []
+  }
+ ],
+ "prompt_text": "<|im_start|>system\nYou are Director, the AI film editor in a mobile video app. Make every creative decision yourself like a professional director and answer with one Director Decision JSON object only.<|im_end|>\n<|im_start|>user\nREQUEST: just clean it up and keep everything, remove the pauses\nVIDEO: 3:42 (222.5s) 1080x1920 portrait | speech 26% lang en | music yes | noise low | faces up to 1 | scenes food,kitchen\nUSABLE: 222.5s in 30 clips\nCLIPS (id start len kind score faces motion [events] \"speech\"):\nc00 0.0 14.0s talk .27 \"welcome to my kitchen the secret is fresh ginger mix ...\"\nc01 14.0 2.4s broll .39\nc02 16.5 8.3s talk .31 f1 \"the secret is fresh ginger keep the flame on medium\"\nc03 24.8 9.9s talk .30 f1 \"garnish with coriander\"\nc04 34.7 10.4s talk .27 m.3 \"cover it and wait now add the tomatoes\"\nc05 45.1 8.0s talk .28 f1 \"keep the flame on medium\"\nc06 53.1 3.2s broll .35 f1\nc07 56.3 9.7s broll .29 f1\nc08 66.1 3.0s broll .36 f1 m.3\nc09 69.1 7.0s talk .29 f1 m.3 \"now add the tomatoes keep the flame on medium\"\nc10 76.1 1.9s talk .41 f1 m.3 \"now add the onions and stir\"\nc11 77.9 6.5s talk .31 f1 m.3 \"keep the flame on medium first add two spoons of ...\"\nc12 84.4 8.5s talk .29 f1 m.3 \"mix everything really well\"\nc13 92.9 7.6s talk .31 f1 m.3 \"let it cook for ten minutes cover it and wait\"\nc14 100.5 4.9s talk .32 f1 m.3 \"mix everything really well\"\nc15 105.4 3.2s broll .34 f1 m.3\nc16 108.5 3.2s broll .37 f1 m.3\nc17 111.7 8.7s talk .28 f1 m.3 \"let it cook for ten minutes\"\nc18 120.4 10.1s talk .29 m.3 \"the secret is fresh ginger mix everything really well\"\nc19 130.6 3.5s broll .35 m.3\nc20 134.0 9.0s talk .24 \"now add the tomatoes the secret is fresh ginger\"\nc21 143.0 9.8s talk .28 \"now add the tomatoes add a pinch of salt mix ...\"\nc22 152.8 2.9s broll .33\nc23 155.7 10.1s broll .28 f1\nc24 165.9 10.3s talk .29 f1 \"keep the flame on medium keep the flame on medium ...\"\nc25 176.2 9.9s broll .27 f1\nc26 186.0 9.8s talk .31 f1 \"now add the tomatoes first add two spoons of oil ...\"\nc27 195.8 9.2s broll .26 f1\nc28 205.1 10.0s talk .29 f1 \"and it's ready and it's ready and it's ready\"\nc29 215.1 7.4s talk .32 f1 \"and it's ready\"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "decision": {
+  "understanding": "Clean up the whole cooking video as a 9:16 video",
+  "style": "aesthetic",
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 222000,
+   "preset": "shorts_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c00",
+     "clips": [
+      "c00",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "trim_silence",
+    "params": {
+     "min_silence_ms": 300,
+     "padding_ms": 100
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "transitions",
+    "params": {
+     "style": "crossfade",
+     "duration_ms": 500
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "filter",
+    "params": {
+     "look": "warm",
+     "intensity": 0.4
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "auto_captions",
+    "params": {
+     "style": "typewriter",
+     "position": "lower_third",
+     "language": "en",
+     "max_words": 4,
+     "highlight_keywords": false
+    }
+   }
+  ],
+  "notes": "I kept the whole video (222 s) and only polished it. Added dead air removed and typewriter captions because most people watch muted. Kept your original soundtrack instead of adding music."
+ },
+ "edit_plan": {
+  "schema_version": "1.0",
+  "project_id": "proj_cooking_keep_all",
+  "source": {
+   "media_id": "vid_cooking_keep_all",
+   "duration_ms": 222478,
+   "width": 1080,
+   "height": 1920
+  },
+  "output": {
+   "aspect": "9:16",
+   "target_duration_ms": 222000,
+   "preset": "shorts_1080"
+  },
+  "intents": [
+   {
+    "id": "op_1",
+    "type": "select_highlights",
+    "params": {
+     "hook": "c00",
+     "clips": [
+      "c00",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27",
+      "c28",
+      "c29"
+     ]
+    }
+   },
+   {
+    "id": "op_2",
+    "type": "trim_silence",
+    "params": {
+     "min_silence_ms": 300,
+     "padding_ms": 100
+    }
+   },
+   {
+    "id": "op_3",
+    "type": "transitions",
+    "params": {
+     "style": "crossfade",
+     "duration_ms": 500
+    }
+   },
+   {
+    "id": "op_4",
+    "type": "filter",
+    "params": {
+     "look": "warm",
+     "intensity": 0.4
+    }
+   },
+   {
+    "id": "op_5",
+    "type": "auto_captions",
+    "params": {
+     "style": "typewriter",
+     "position": "lower_third",
+     "language": "en",
+     "max_words": 4,
+     "highlight_keywords": false
+    }
+   }
+  ],
+  "tracks": [
+   {
+    "id": "video",
+    "kind": "video",
+    "items": [
+     {
+      "id": "v0",
+      "from_op": "op_1",
+      "src_in_ms": 0,
+      "src_out_ms": 14019,
+      "start_ms": 0,
+      "end_ms": 14019,
+      "confidence": 0.64,
+      "reason": "c00 talk score 0.27 hook"
+     },
+     {
+      "id": "v1",
+      "from_op": "op_1",
+      "src_in_ms": 14019,
+      "src_out_ms": 16457,
+      "start_ms": 14019,
+      "end_ms": 16457,
+      "confidence": 0.7,
+      "reason": "c01 broll score 0.39"
+     },
+     {
+      "id": "v2",
+      "from_op": "op_1",
+      "src_in_ms": 16457,
+      "src_out_ms": 24804,
+      "start_ms": 16457,
+      "end_ms": 24804,
+      "confidence": 0.66,
+      "reason": "c02 talk score 0.31"
+     },
+     {
+      "id": "v3",
+      "from_op": "op_1",
+      "src_in_ms": 24804,
+      "src_out_ms": 34657,
+      "start_ms": 24804,
+      "end_ms": 34657,
+      "confidence": 0.65,
+      "reason": "c03 talk score 0.30"
+     },
+     {
+      "id": "v4",
+      "from_op": "op_1",
+      "src_in_ms": 34657,
+      "src_out_ms": 45107,
+      "start_ms": 34657,
+      "end_ms": 45107,
+      "confidence": 0.64,
+      "reason": "c04 talk score 0.27"
+     },
+     {
+      "id": "v5",
+      "from_op": "op_1",
+      "src_in_ms": 45107,
+      "src_out_ms": 53086,
+      "start_ms": 45107,
+      "end_ms": 53086,
+      "confidence": 0.64,
+      "reason": "c05 talk score 0.28"
+     },
+     {
+      "id": "v6",
+      "from_op": "op_1",
+      "src_in_ms": 53086,
+      "src_out_ms": 56329,
+      "start_ms": 53086,
+      "end_ms": 56329,
+      "confidence": 0.68,
+      "reason": "c06 broll score 0.35"
+     },
+     {
+      "id": "v7",
+      "from_op": "op_1",
+      "src_in_ms": 56329,
+      "src_out_ms": 66059,
+      "start_ms": 56329,
+      "end_ms": 66059,
+      "confidence": 0.65,
+      "reason": "c07 broll score 0.29"
+     },
+     {
+      "id": "v8",
+      "from_op": "op_1",
+      "src_in_ms": 66059,
+      "src_out_ms": 69051,
+      "start_ms": 66059,
+      "end_ms": 69051,
+      "confidence": 0.68,
+      "reason": "c08 broll score 0.36"
+     },
+     {
+      "id": "v9",
+      "from_op": "op_1",
+      "src_in_ms": 69051,
+      "src_out_ms": 76064,
+      "start_ms": 69051,
+      "end_ms": 76064,
+      "confidence": 0.65,
+      "reason": "c09 talk score 0.29"
+     },
+     {
+      "id": "v10",
+      "from_op": "op_1",
+      "src_in_ms": 76064,
+      "src_out_ms": 77916,
+      "start_ms": 76064,
+      "end_ms": 77916,
+      "confidence": 0.7,
+      "reason": "c10 talk score 0.41"
+     },
+     {
+      "id": "v11",
+      "from_op": "op_1",
+      "src_in_ms": 77916,
+      "src_out_ms": 84422,
+      "start_ms": 77916,
+      "end_ms": 84422,
+      "confidence": 0.66,
+      "reason": "c11 talk score 0.31"
+     },
+     {
+      "id": "v12",
+      "from_op": "op_1",
+      "src_in_ms": 84422,
+      "src_out_ms": 92926,
+      "start_ms": 84422,
+      "end_ms": 92926,
+      "confidence": 0.65,
+      "reason": "c12 talk score 0.29"
+     },
+     {
+      "id": "v13",
+      "from_op": "op_1",
+      "src_in_ms": 92926,
+      "src_out_ms": 100501,
+      "start_ms": 92926,
+      "end_ms": 100501,
+      "confidence": 0.66,
+      "reason": "c13 talk score 0.31"
+     },
+     {
+      "id": "v14",
+      "from_op": "op_1",
+      "src_in_ms": 100501,
+      "src_out_ms": 105360,
+      "start_ms": 100501,
+      "end_ms": 105360,
+      "confidence": 0.66,
+      "reason": "c14 talk score 0.32"
+     },
+     {
+      "id": "v15",
+      "from_op": "op_1",
+      "src_in_ms": 105360,
+      "src_out_ms": 108548,
+      "start_ms": 105360,
+      "end_ms": 108548,
+      "confidence": 0.67,
+      "reason": "c15 broll score 0.34"
+     },
+     {
+      "id": "v16",
+      "from_op": "op_1",
+      "src_in_ms": 108548,
+      "src_out_ms": 111736,
+      "start_ms": 108548,
+      "end_ms": 111736,
+      "confidence": 0.69,
+      "reason": "c16 broll score 0.37"
+     },
+     {
+      "id": "v17",
+      "from_op": "op_1",
+      "src_in_ms": 111736,
+      "src_out_ms": 120427,
+      "start_ms": 111736,
+      "end_ms": 120427,
+      "confidence": 0.64,
+      "reason": "c17 talk score 0.28"
+     },
+     {
+      "id": "v18",
+      "from_op": "op_1",
+      "src_in_ms": 120427,
+      "src_out_ms": 130560,
+      "start_ms": 120427,
+      "end_ms": 130560,
+      "confidence": 0.65,
+      "reason": "c18 talk score 0.29"
+     },
+     {
+      "id": "v19",
+      "from_op": "op_1",
+      "src_in_ms": 130560,
+      "src_out_ms": 134048,
+      "start_ms": 130560,
+      "end_ms": 134048,
+      "confidence": 0.68,
+      "reason": "c19 broll score 0.35"
+     },
+     {
+      "id": "v20",
+      "from_op": "op_1",
+      "src_in_ms": 134048,
+      "src_out_ms": 143038,
+      "start_ms": 134048,
+      "end_ms": 143038,
+      "confidence": 0.62,
+      "reason": "c20 talk score 0.24"
+     },
+     {
+      "id": "v21",
+      "from_op": "op_1",
+      "src_in_ms": 143038,
+      "src_out_ms": 152808,
+      "start_ms": 143038,
+      "end_ms": 152808,
+      "confidence": 0.64,
+      "reason": "c21 talk score 0.28"
+     },
+     {
+      "id": "v22",
+      "from_op": "op_1",
+      "src_in_ms": 152808,
+      "src_out_ms": 155722,
+      "start_ms": 152808,
+      "end_ms": 155722,
+      "confidence": 0.67,
+      "reason": "c22 broll score 0.33"
+     },
+     {
+      "id": "v23",
+      "from_op": "op_1",
+      "src_in_ms": 155722,
+      "src_out_ms": 165852,
+      "start_ms": 155722,
+      "end_ms": 165852,
+      "confidence": 0.64,
+      "reason": "c23 broll score 0.28"
+     },
+     {
+      "id": "v24",
+      "from_op": "op_1",
+      "src_in_ms": 165852,
+      "src_out_ms": 176162,
+      "start_ms": 165852,
+      "end_ms": 176162,
+      "confidence": 0.65,
+      "reason": "c24 talk score 0.29"
+     },
+     {
+      "id": "v25",
+      "from_op": "op_1",
+      "src_in_ms": 176162,
+      "src_out_ms": 186038,
+      "start_ms": 176162,
+      "end_ms": 186038,
+      "confidence": 0.64,
+      "reason": "c25 broll score 0.27"
+     },
+     {
+      "id": "v26",
+      "from_op": "op_1",
+      "src_in_ms": 186038,
+      "src_out_ms": 195845,
+      "start_ms": 186038,
+      "end_ms": 195845,
+      "confidence": 0.66,
+      "reason": "c26 talk score 0.31"
+     },
+     {
+      "id": "v27",
+      "from_op": "op_1",
+      "src_in_ms": 195845,
+      "src_out_ms": 205088,
+      "start_ms": 195845,
+      "end_ms": 205088,
+      "confidence": 0.63,
+      "reason": "c27 broll score 0.26"
+     },
+     {
+      "id": "v28",
+      "from_op": "op_1",
+      "src_in_ms": 205088,
+      "src_out_ms": 215090,
+      "start_ms": 205088,
+      "end_ms": 215090,
+      "confidence": 0.65,
+      "reason": "c28 talk score 0.29"
+     },
+     {
+      "id": "v29",
+      "from_op": "op_1",
+      "src_in_ms": 215090,
+      "src_out_ms": 222478,
+      "start_ms": 215090,
+      "end_ms": 222478,
+      "confidence": 0.66,
+      "reason": "c29 talk score 0.32"
+     }
+    ]
+   },
+   {
+    "id": "captions",
+    "kind": "caption",
+    "items": [
+     {
+      "id": "cap0",
+      "from_op": "op_5",
+      "start_ms": 1315,
+      "end_ms": 2443,
+      "text": "welcome to my kitchen",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap1",
+      "from_op": "op_5",
+      "start_ms": 2671,
+      "end_ms": 4107,
+      "text": "the secret is fresh",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap2",
+      "from_op": "op_5",
+      "start_ms": 4107,
+      "end_ms": 5543,
+      "text": "ginger mix everything really",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap3",
+      "from_op": "op_5",
+      "start_ms": 5543,
+      "end_ms": 5902,
+      "text": "well",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap4",
+      "from_op": "op_5",
+      "start_ms": 12496,
+      "end_ms": 14019,
+      "text": "cover it and wait",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap5",
+      "from_op": "op_5",
+      "start_ms": 20100,
+      "end_ms": 21394,
+      "text": "the secret is fresh",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap6",
+      "from_op": "op_5",
+      "start_ms": 21394,
+      "end_ms": 21718,
+      "text": "ginger",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap7",
+      "from_op": "op_5",
+      "start_ms": 22768,
+      "end_ms": 24396,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap8",
+      "from_op": "op_5",
+      "start_ms": 24396,
+      "end_ms": 24804,
+      "text": "medium",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap9",
+      "from_op": "op_5",
+      "start_ms": 27151,
+      "end_ms": 28197,
+      "text": "garnish with coriander",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap10",
+      "from_op": "op_5",
+      "start_ms": 34657,
+      "end_ms": 36266,
+      "text": "cover it and wait",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap11",
+      "from_op": "op_5",
+      "start_ms": 42575,
+      "end_ms": 44020,
+      "text": "now add the tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap12",
+      "from_op": "op_5",
+      "start_ms": 51523,
+      "end_ms": 52773,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap13",
+      "from_op": "op_5",
+      "start_ms": 52773,
+      "end_ms": 53086,
+      "text": "medium",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap14",
+      "from_op": "op_5",
+      "start_ms": 72043,
+      "end_ms": 73235,
+      "text": "now add the tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap15",
+      "from_op": "op_5",
+      "start_ms": 73235,
+      "end_ms": 74427,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap16",
+      "from_op": "op_5",
+      "start_ms": 74427,
+      "end_ms": 74726,
+      "text": "medium",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap17",
+      "from_op": "op_5",
+      "start_ms": 76064,
+      "end_ms": 77298,
+      "text": "now add the onions",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap18",
+      "from_op": "op_5",
+      "start_ms": 77298,
+      "end_ms": 77916,
+      "text": "and stir",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap19",
+      "from_op": "op_5",
+      "start_ms": 80775,
+      "end_ms": 82101,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap20",
+      "from_op": "op_5",
+      "start_ms": 82101,
+      "end_ms": 83427,
+      "text": "medium first add two",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap21",
+      "from_op": "op_5",
+      "start_ms": 83427,
+      "end_ms": 84422,
+      "text": "spoons of oil",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap22",
+      "from_op": "op_5",
+      "start_ms": 86013,
+      "end_ms": 87394,
+      "text": "mix everything really well",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap23",
+      "from_op": "op_5",
+      "start_ms": 92926,
+      "end_ms": 94602,
+      "text": "let it cook for",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap24",
+      "from_op": "op_5",
+      "start_ms": 94602,
+      "end_ms": 96278,
+      "text": "ten minutes cover it",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap25",
+      "from_op": "op_5",
+      "start_ms": 96278,
+      "end_ms": 97117,
+      "text": "and wait",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap26",
+      "from_op": "op_5",
+      "start_ms": 103885,
+      "end_ms": 105360,
+      "text": "mix everything really well",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap27",
+      "from_op": "op_5",
+      "start_ms": 114924,
+      "end_ms": 116326,
+      "text": "let it cook for",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap28",
+      "from_op": "op_5",
+      "start_ms": 116326,
+      "end_ms": 117028,
+      "text": "ten minutes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap29",
+      "from_op": "op_5",
+      "start_ms": 126002,
+      "end_ms": 127189,
+      "text": "the secret is fresh",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap30",
+      "from_op": "op_5",
+      "start_ms": 127189,
+      "end_ms": 127486,
+      "text": "ginger",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap31",
+      "from_op": "op_5",
+      "start_ms": 129306,
+      "end_ms": 130560,
+      "text": "mix everything really well",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap32",
+      "from_op": "op_5",
+      "start_ms": 134048,
+      "end_ms": 135623,
+      "text": "now add the tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap33",
+      "from_op": "op_5",
+      "start_ms": 135623,
+      "end_ms": 137199,
+      "text": "the secret is fresh",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap34",
+      "from_op": "op_5",
+      "start_ms": 137199,
+      "end_ms": 137593,
+      "text": "ginger",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap35",
+      "from_op": "op_5",
+      "start_ms": 147026,
+      "end_ms": 148337,
+      "text": "now add the tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap36",
+      "from_op": "op_5",
+      "start_ms": 149037,
+      "end_ms": 150620,
+      "text": "add a pinch of",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap37",
+      "from_op": "op_5",
+      "start_ms": 150620,
+      "end_ms": 151016,
+      "text": "salt",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap38",
+      "from_op": "op_5",
+      "start_ms": 151219,
+      "end_ms": 152808,
+      "text": "mix everything really well",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap39",
+      "from_op": "op_5",
+      "start_ms": 165852,
+      "end_ms": 167425,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap40",
+      "from_op": "op_5",
+      "start_ms": 167425,
+      "end_ms": 167819,
+      "text": "medium",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap41",
+      "from_op": "op_5",
+      "start_ms": 172816,
+      "end_ms": 174303,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap42",
+      "from_op": "op_5",
+      "start_ms": 174303,
+      "end_ms": 175790,
+      "text": "medium now add the",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap43",
+      "from_op": "op_5",
+      "start_ms": 175790,
+      "end_ms": 176162,
+      "text": "tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap44",
+      "from_op": "op_5",
+      "start_ms": 189331,
+      "end_ms": 190800,
+      "text": "now add the tomatoes",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap45",
+      "from_op": "op_5",
+      "start_ms": 190800,
+      "end_ms": 192270,
+      "text": "first add two spoons",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap46",
+      "from_op": "op_5",
+      "start_ms": 192270,
+      "end_ms": 193005,
+      "text": "of oil",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap47",
+      "from_op": "op_5",
+      "start_ms": 193746,
+      "end_ms": 195425,
+      "text": "keep the flame on",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap48",
+      "from_op": "op_5",
+      "start_ms": 195425,
+      "end_ms": 195845,
+      "text": "medium",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap49",
+      "from_op": "op_5",
+      "start_ms": 205088,
+      "end_ms": 206113,
+      "text": "and it's ready",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap50",
+      "from_op": "op_5",
+      "start_ms": 206548,
+      "end_ms": 207479,
+      "text": "and it's ready",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap51",
+      "from_op": "op_5",
+      "start_ms": 213858,
+      "end_ms": 215090,
+      "text": "and it's ready",
+      "style": "typewriter|lower_third|en|plain"
+     },
+     {
+      "id": "cap52",
+      "from_op": "op_5",
+      "start_ms": 217016,
+      "end_ms": 217861,
+      "text": "and it's ready",
+      "style": "typewriter|lower_third|en|plain"
+     }
+    ]
+   },
+   {
+    "id": "effects",
+    "kind": "effect",
+    "items": [
+     {
+      "id": "fx_filter",
+      "from_op": "op_4",
+      "start_ms": 0,
+      "end_ms": 222478,
+      "style": "filter:warm;intensity=0.4"
+     },
+     {
+      "id": "fx_tr0",
+      "from_op": "op_3",
+      "start_ms": 13769,
+      "end_ms": 14269,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr1",
+      "from_op": "op_3",
+      "start_ms": 16207,
+      "end_ms": 16707,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr2",
+      "from_op": "op_3",
+      "start_ms": 24554,
+      "end_ms": 25054,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr3",
+      "from_op": "op_3",
+      "start_ms": 34407,
+      "end_ms": 34907,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr4",
+      "from_op": "op_3",
+      "start_ms": 44857,
+      "end_ms": 45357,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr5",
+      "from_op": "op_3",
+      "start_ms": 52836,
+      "end_ms": 53336,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr6",
+      "from_op": "op_3",
+      "start_ms": 56079,
+      "end_ms": 56579,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr7",
+      "from_op": "op_3",
+      "start_ms": 65809,
+      "end_ms": 66309,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr8",
+      "from_op": "op_3",
+      "start_ms": 68801,
+      "end_ms": 69301,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr9",
+      "from_op": "op_3",
+      "start_ms": 75814,
+      "end_ms": 76314,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr10",
+      "from_op": "op_3",
+      "start_ms": 77666,
+      "end_ms": 78166,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr11",
+      "from_op": "op_3",
+      "start_ms": 84172,
+      "end_ms": 84672,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr12",
+      "from_op": "op_3",
+      "start_ms": 92676,
+      "end_ms": 93176,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr13",
+      "from_op": "op_3",
+      "start_ms": 100251,
+      "end_ms": 100751,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr14",
+      "from_op": "op_3",
+      "start_ms": 105110,
+      "end_ms": 105610,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr15",
+      "from_op": "op_3",
+      "start_ms": 108298,
+      "end_ms": 108798,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr16",
+      "from_op": "op_3",
+      "start_ms": 111486,
+      "end_ms": 111986,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr17",
+      "from_op": "op_3",
+      "start_ms": 120177,
+      "end_ms": 120677,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr18",
+      "from_op": "op_3",
+      "start_ms": 130310,
+      "end_ms": 130810,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr19",
+      "from_op": "op_3",
+      "start_ms": 133798,
+      "end_ms": 134298,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr20",
+      "from_op": "op_3",
+      "start_ms": 142788,
+      "end_ms": 143288,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr21",
+      "from_op": "op_3",
+      "start_ms": 152558,
+      "end_ms": 153058,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr22",
+      "from_op": "op_3",
+      "start_ms": 155472,
+      "end_ms": 155972,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr23",
+      "from_op": "op_3",
+      "start_ms": 165602,
+      "end_ms": 166102,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr24",
+      "from_op": "op_3",
+      "start_ms": 175912,
+      "end_ms": 176412,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr25",
+      "from_op": "op_3",
+      "start_ms": 185788,
+      "end_ms": 186288,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr26",
+      "from_op": "op_3",
+      "start_ms": 195595,
+      "end_ms": 196095,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr27",
+      "from_op": "op_3",
+      "start_ms": 204838,
+      "end_ms": 205338,
+      "style": "transition:crossfade"
+     },
+     {
+      "id": "fx_tr28",
+      "from_op": "op_3",
+      "start_ms": 214840,
+      "end_ms": 215340,
+      "style": "transition:crossfade"
+     }
+    ]
+   }
+  ],
+  "locks": []
+ },
+ "compile_report": {
+  "duration_ms": 222478,
+  "clips_used": [
+   "c00",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06",
+   "c07",
+   "c08",
+   "c09",
+   "c10",
+   "c11",
+   "c12",
+   "c13",
+   "c14",
+   "c15",
+   "c16",
+   "c17",
+   "c18",
+   "c19",
+   "c20",
+   "c21",
+   "c22",
+   "c23",
+   "c24",
+   "c25",
+   "c26",
+   "c27",
+   "c28",
+   "c29"
+  ],
+  "warnings": []
+ }
+}
