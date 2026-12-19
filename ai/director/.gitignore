@@ -3,3 +3,4 @@ out/
 *.gguf
 *.safetensors
 __pycache__/
+!models/**/*.gguf
